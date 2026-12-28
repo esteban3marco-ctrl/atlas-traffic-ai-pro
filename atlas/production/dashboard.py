@@ -190,7 +190,7 @@ def create_dashboard_html() -> str:
                     </svg>
                     <div class="text" id="safety-val">100%</div>
                 </div>
-                <div style="text-align: center; margin-top: 20px; font-size: 11px; color: var(--neon-green);">MONITORING_LOCKED_SIL-4</div>
+                <div style="text-align: center; margin-top: 20px; font-size: 11px; color: var(--neon-green);">WATCHDOG_ACTIVE</div>
             </div>
 
             <div class="hud-panel stat-card">

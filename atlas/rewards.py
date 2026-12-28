@@ -53,6 +53,8 @@ class MultiObjectiveReward:
         phase_changed: bool,
         emergency_waiting: bool = False,
         halted_vehicles: Dict[str, int] = None,
+        delay_seconds: Optional[float] = None,
+        interval_seconds: float = 1.0,
     ) -> float:
         """
         Compute the multi-objective reward.
@@ -65,6 +67,10 @@ class MultiObjectiveReward:
             phase_changed: Whether the phase was changed this decision step
             emergency_waiting: Whether an emergency vehicle is waiting
             halted_vehicles: Number of halted vehicles per direction
+            delay_seconds: Standstill really added since the last decision
+                (halted vehicles x seconds). When given it replaces the
+                estimate made from ``wait_times``.
+            interval_seconds: Length of that interval
             
         Returns:
             Scalar reward value
@@ -77,10 +83,16 @@ class MultiObjectiveReward:
         queue_component = c.queue_length_weight * total_queue
         reward += queue_component
         
-        # --- 2. Wait Time Penalty (differential) ---
+        # --- 2. Wait Time Penalty ---
         total_wait = sum(wait_times.values())
-        wait_delta = total_wait - self._prev_total_wait
-        wait_component = c.wait_time_weight * max(wait_delta, 0)
+        if delay_seconds is not None:
+            # Mean number of vehicles standing still during the interval:
+            # the quantity that adds up to the waiting time drivers suffer.
+            wait_component = c.wait_time_weight * (
+                delay_seconds / max(interval_seconds, 1e-6))
+        else:
+            wait_delta = total_wait - self._prev_total_wait
+            wait_component = c.wait_time_weight * max(wait_delta, 0)
         reward += wait_component
         self._prev_total_wait = total_wait
         
@@ -117,8 +129,9 @@ class MultiObjectiveReward:
             reward += c.phase_change_penalty
         
         # --- 8. Emergency Vehicle Priority ---
+        # Always a penalty, whatever the sign the weight was written with.
         if emergency_waiting:
-            reward += c.emergency_weight * (-1.0)  # Large penalty for keeping emergency waiting
+            reward -= abs(c.emergency_weight)
         
         # --- Clip reward ---
         reward = np.clip(reward, c.clip_min, c.clip_max)

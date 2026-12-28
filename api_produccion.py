@@ -259,9 +259,14 @@ CHECKPOINTS_DISPONIBLE = os.path.exists(
 
 class TrafficSimulator:
     """
-    Simula tráfico realista con patrones diurnos, eventos y variabilidad.
-    Genera datos coherentes para el dashboard de demostración.
+    Genera numeros INVENTADOS para que el dashboard de demostracion se mueva
+    cuando no hay simulacion conectada. No mide nada: ni la espera, ni el
+    caudal, ni el CO2 que salen de aqui son resultados de ATLAS. Cada mensaje
+    lleva "synthetic": true para que quien lo lea lo sepa. Las medidas reales
+    estan en el README (benchmark.py).
     """
+
+    SYNTHETIC_NOTE = "Datos de demostracion generados al azar. No son medidas."
 
     def __init__(self):
         self.time_offset = 0
@@ -277,7 +282,7 @@ class TrafficSimulator:
         self.reward_history = deque(maxlen=self.history_size)
         self.co2_history = deque(maxlen=self.history_size)
 
-        # Modelos entrenados (simulación de rendimiento de cada ronda)
+        # Parametros de la animacion de cada escenario (inventados, no medidos)
         self.scenarios = {
             "normal": {"baseline": 45, "ai_improvement": 0.32},
             "avenida": {"baseline": 180, "ai_improvement": 0.41},
@@ -360,7 +365,7 @@ class TrafficSimulator:
 
         # Wait time (segundos promedio)
         base_wait = 15 + 25 * combined
-        ai_reduction = base_wait * 0.35  # IA reduce 35% espera
+        ai_reduction = base_wait * 0.35  # parametro de la animacion, no una medida
         avg_wait = base_wait - ai_reduction + random.gauss(0, 4)
         avg_wait = max(3, avg_wait)
 
@@ -453,6 +458,8 @@ class TrafficSimulator:
         return {
             "type": "metrics",
             "timestamp": datetime.now().isoformat(),
+            "synthetic": True,
+            "data_source": self.SYNTHETIC_NOTE,
             "simulated_hour": round(hour, 1),
             "scenario": self.current_scenario,
             "phase": phase,

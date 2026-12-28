@@ -1,0 +1,667 @@
+{
+  "horizon": 3600,
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "noise": 0.05,
+  "results": {
+    "complejo": {
+      "Programa de la red (sin control)": {
+        "vehiculos": {
+          "media": 2706.2,
+          "desv": 0.7483314773547882
+        },
+        "terminados": {
+          "media": 2680.8,
+          "desv": 1.16619037896906
+        },
+        "espera_media_s": {
+          "media": 14.126889953338843,
+          "desv": 0.19730378274818225
+        },
+        "espera_p95_s": {
+          "media": 44.15,
+          "desv": 0.4358898943540673
+        },
+        "espera_max_s": {
+          "media": 129.6,
+          "desv": 25.873538606073964
+        },
+        "tiempo_perdido_s": {
+          "media": 21.36769201575229,
+          "desv": 0.25425229053028436
+        }
+      },
+      "Tiempo fijo 42 s": {
+        "vehiculos": {
+          "media": 2706.2,
+          "desv": 0.7483314773547882
+        },
+        "terminados": {
+          "media": 2677.6,
+          "desv": 2.416609194718914
+        },
+        "espera_media_s": {
+          "media": 15.515072992610715,
+          "desv": 0.5996625614920408
+        },
+        "espera_p95_s": {
+          "media": 45.73999999999997,
+          "desv": 0.3878143885933101
+        },
+        "espera_max_s": {
+          "media": 209.2,
+          "desv": 53.36065966608734
+        },
+        "tiempo_perdido_s": {
+          "media": 22.994997726498305,
+          "desv": 0.6843799953265823
+        },
+        "puntuacion": {
+          "media": -2747.7535730459995,
+          "desv": 122.70534650093174
+        },
+        "cambios": {
+          "media": 80.0,
+          "desv": 0.0
+        },
+        "pasos_emergencia_retenida": {
+          "media": 45.0,
+          "desv": 4.049691346263317
+        }
+      },
+      "Webster": {
+        "vehiculos": {
+          "media": 2706.2,
+          "desv": 0.7483314773547882
+        },
+        "terminados": {
+          "media": 2686.8,
+          "desv": 1.16619037896906
+        },
+        "espera_media_s": {
+          "media": 5.271746993948113,
+          "desv": 0.05353309946513541
+        },
+        "espera_p95_s": {
+          "media": 16.0,
+          "desv": 0.0
+        },
+        "espera_max_s": {
+          "media": 27.2,
+          "desv": 0.7483314773547882
+        },
+        "tiempo_perdido_s": {
+          "media": 11.30047956803256,
+          "desv": 0.09716255406324215
+        },
+        "puntuacion": {
+          "media": -866.014903477464,
+          "desv": 14.152278574295453
+        },
+        "cambios": {
+          "media": 238.0,
+          "desv": 0.0
+        },
+        "pasos_emergencia_retenida": {
+          "media": 31.8,
+          "desv": 1.9390719429665315
+        }
+      },
+      "Actuado": {
+        "vehiculos": {
+          "media": 2706.2,
+          "desv": 0.7483314773547882
+        },
+        "terminados": {
+          "media": 2691.0,
+          "desv": 1.4142135623730951
+        },
+        "espera_media_s": {
+          "media": 5.696180698639574,
+          "desv": 0.12381888488307305
+        },
+        "espera_p95_s": {
+          "media": 18.0,
+          "desv": 0.0
+        },
+        "espera_max_s": {
+          "media": 32.4,
+          "desv": 2.727636339397171
+        },
+        "tiempo_perdido_s": {
+          "media": 11.72862760641139,
+          "desv": 0.18210644465801665
+        },
+        "puntuacion": {
+          "media": -874.5278823313131,
+          "desv": 47.07855771245092
+        },
+        "cambios": {
+          "media": 219.6,
+          "desv": 1.4966629547095764
+        },
+        "pasos_emergencia_retenida": {
+          "media": 20.0,
+          "desv": 6.356099432828281
+        }
+      },
+      "Max pressure": {
+        "vehiculos": {
+          "media": 2706.2,
+          "desv": 0.7483314773547882
+        },
+        "terminados": {
+          "media": 2689.8,
+          "desv": 1.469693845669907
+        },
+        "espera_media_s": {
+          "media": 5.39981610511874,
+          "desv": 0.06460397858595394
+        },
+        "espera_p95_s": {
+          "media": 16.4,
+          "desv": 0.4898979485566356
+        },
+        "espera_max_s": {
+          "media": 29.0,
+          "desv": 1.6733200530681511
+        },
+        "tiempo_perdido_s": {
+          "media": 11.36219099564844,
+          "desv": 0.07851083695620555
+        },
+        "puntuacion": {
+          "media": -860.1802233029263,
+          "desv": 35.81044618847644
+        },
+        "cambios": {
+          "media": 234.0,
+          "desv": 0.8944271909999159
+        },
+        "pasos_emergencia_retenida": {
+          "media": 25.6,
+          "desv": 6.2801273872430325
+        }
+      },
+      "ATLAS": {
+        "vehiculos": {
+          "media": 2706.2,
+          "desv": 0.7483314773547882
+        },
+        "terminados": {
+          "media": 2688.2,
+          "desv": 2.1354156504062622
+        },
+        "espera_media_s": {
+          "media": 5.360670603643332,
+          "desv": 0.08099269247737968
+        },
+        "espera_p95_s": {
+          "media": 16.4,
+          "desv": 0.4898979485566356
+        },
+        "espera_max_s": {
+          "media": 31.8,
+          "desv": 1.5999999999999999
+        },
+        "tiempo_perdido_s": {
+          "media": 11.322685478202594,
+          "desv": 0.12650648339647277
+        },
+        "puntuacion": {
+          "media": -809.1052648639592,
+          "desv": 35.8856584491945
+        },
+        "cambios": {
+          "media": 232.6,
+          "desv": 1.2
+        },
+        "pasos_emergencia_retenida": {
+          "media": 17.4,
+          "desv": 6.1838499334961226
+        }
+      }
+    },
+    "avenida": {
+      "Programa de la red (sin control)": {
+        "vehiculos": {
+          "media": 2524.4,
+          "desv": 0.4898979485566356
+        },
+        "terminados": {
+          "media": 2487.2,
+          "desv": 1.32664991614216
+        },
+        "espera_media_s": {
+          "media": 13.773386044468158,
+          "desv": 0.4901568091903254
+        },
+        "espera_p95_s": {
+          "media": 42.8,
+          "desv": 0.4
+        },
+        "espera_max_s": {
+          "media": 208.4,
+          "desv": 38.76905982868297
+        },
+        "tiempo_perdido_s": {
+          "media": 20.74694731512137,
+          "desv": 0.6157253076420505
+        }
+      },
+      "Tiempo fijo 42 s": {
+        "vehiculos": {
+          "media": 2524.4,
+          "desv": 0.4898979485566356
+        },
+        "terminados": {
+          "media": 2486.8,
+          "desv": 3.4292856398964497
+        },
+        "espera_media_s": {
+          "media": 13.801201361974549,
+          "desv": 0.8626024304770816
+        },
+        "espera_p95_s": {
+          "media": 43.2,
+          "desv": 0.4
+        },
+        "espera_max_s": {
+          "media": 200.4,
+          "desv": 92.24445782809934
+        },
+        "tiempo_perdido_s": {
+          "media": 20.81676372942524,
+          "desv": 1.0239345590311795
+        },
+        "puntuacion": {
+          "media": -2344.31075986184,
+          "desv": 145.66613547244066
+        },
+        "cambios": {
+          "media": 80.0,
+          "desv": 0.0
+        },
+        "pasos_emergencia_retenida": {
+          "media": 27.4,
+          "desv": 3.8262252939417984
+        }
+      },
+      "Webster": {
+        "vehiculos": {
+          "media": 2524.4,
+          "desv": 0.4898979485566356
+        },
+        "terminados": {
+          "media": 2510.0,
+          "desv": 2.5298221281347035
+        },
+        "espera_media_s": {
+          "media": 4.037948345389214,
+          "desv": 0.04920511833306037
+        },
+        "espera_p95_s": {
+          "media": 15.0,
+          "desv": 0.0
+        },
+        "espera_max_s": {
+          "media": 28.8,
+          "desv": 1.6
+        },
+        "tiempo_perdido_s": {
+          "media": 9.254808963298867,
+          "desv": 0.0702032114232237
+        },
+        "puntuacion": {
+          "media": -570.1965273471984,
+          "desv": 15.206481679447364
+        },
+        "cambios": {
+          "media": 204.0,
+          "desv": 0.0
+        },
+        "pasos_emergencia_retenida": {
+          "media": 10.8,
+          "desv": 1.9390719429665317
+        }
+      },
+      "Actuado": {
+        "vehiculos": {
+          "media": 2524.4,
+          "desv": 0.4898979485566356
+        },
+        "terminados": {
+          "media": 2507.4,
+          "desv": 1.3564659966250536
+        },
+        "espera_media_s": {
+          "media": 4.405238424000879,
+          "desv": 0.10646598675456727
+        },
+        "espera_p95_s": {
+          "media": 17.0,
+          "desv": 0.6324555320336759
+        },
+        "espera_max_s": {
+          "media": 44.6,
+          "desv": 5.2
+        },
+        "tiempo_perdido_s": {
+          "media": 9.520336167328301,
+          "desv": 0.17959679891663655
+        },
+        "puntuacion": {
+          "media": -632.1243802103916,
+          "desv": 16.754851918287713
+        },
+        "cambios": {
+          "media": 179.6,
+          "desv": 2.33238075793812
+        },
+        "pasos_emergencia_retenida": {
+          "media": 12.6,
+          "desv": 4.223742416388575
+        }
+      },
+      "Max pressure": {
+        "vehiculos": {
+          "media": 2524.4,
+          "desv": 0.4898979485566356
+        },
+        "terminados": {
+          "media": 2506.0,
+          "desv": 2.6832815729997477
+        },
+        "espera_media_s": {
+          "media": 4.2989222827195555,
+          "desv": 0.07721373018020418
+        },
+        "espera_p95_s": {
+          "media": 14.6,
+          "desv": 0.48989794855663565
+        },
+        "espera_max_s": {
+          "media": 31.8,
+          "desv": 2.1354156504062622
+        },
+        "tiempo_perdido_s": {
+          "media": 9.962143763945331,
+          "desv": 0.10309744427055186
+        },
+        "puntuacion": {
+          "media": -643.9739703762268,
+          "desv": 32.91844014110304
+        },
+        "cambios": {
+          "media": 220.8,
+          "desv": 2.039607805437114
+        },
+        "pasos_emergencia_retenida": {
+          "media": 14.2,
+          "desv": 4.48998886412873
+        }
+      },
+      "ATLAS": {
+        "vehiculos": {
+          "media": 2524.4,
+          "desv": 0.4898979485566356
+        },
+        "terminados": {
+          "media": 2508.6,
+          "desv": 2.154065922853802
+        },
+        "espera_media_s": {
+          "media": 4.030882208030628,
+          "desv": 0.1223691406757692
+        },
+        "espera_p95_s": {
+          "media": 15.369999999999981,
+          "desv": 0.4556314299957615
+        },
+        "espera_max_s": {
+          "media": 37.0,
+          "desv": 2.449489742783178
+        },
+        "tiempo_perdido_s": {
+          "media": 9.073064942649573,
+          "desv": 0.20437325506386841
+        },
+        "puntuacion": {
+          "media": -535.8558287184338,
+          "desv": 37.38266034493272
+        },
+        "cambios": {
+          "media": 189.2,
+          "desv": 2.1354156504062622
+        },
+        "pasos_emergencia_retenida": {
+          "media": 6.8,
+          "desv": 2.925747767665559
+        }
+      }
+    },
+    "cruce_t": {
+      "Programa de la red (sin control)": {
+        "vehiculos": {
+          "media": 1525.6,
+          "desv": 0.4898979485566356
+        },
+        "terminados": {
+          "media": 1509.2,
+          "desv": 1.16619037896906
+        },
+        "espera_media_s": {
+          "media": 11.197836065573771,
+          "desv": 0.1937579167984023
+        },
+        "espera_p95_s": {
+          "media": 41.15999999999999,
+          "desv": 0.3199999999999818
+        },
+        "espera_max_s": {
+          "media": 60.6,
+          "desv": 4.079215610874228
+        },
+        "tiempo_perdido_s": {
+          "media": 17.54281588552521,
+          "desv": 0.23452648306709953
+        }
+      },
+      "Tiempo fijo 42 s": {
+        "vehiculos": {
+          "media": 1525.6,
+          "desv": 0.4898979485566356
+        },
+        "terminados": {
+          "media": 1514.4,
+          "desv": 1.019803902718557
+        },
+        "espera_media_s": {
+          "media": 11.99881571879767,
+          "desv": 0.1456019758254409
+        },
+        "espera_p95_s": {
+          "media": 41.75999999999999,
+          "desv": 0.38781438859330536
+        },
+        "espera_max_s": {
+          "media": 74.0,
+          "desv": 5.0990195135927845
+        },
+        "tiempo_perdido_s": {
+          "media": 18.716837897857893,
+          "desv": 0.16354274307404645
+        },
+        "puntuacion": {
+          "media": -1327.9011570742289,
+          "desv": 14.247888235308768
+        },
+        "cambios": {
+          "media": 80.0,
+          "desv": 0.0
+        },
+        "pasos_emergencia_retenida": {
+          "media": 30.2,
+          "desv": 1.1661903789690602
+        }
+      },
+      "Webster": {
+        "vehiculos": {
+          "media": 1525.6,
+          "desv": 0.4898979485566356
+        },
+        "terminados": {
+          "media": 1516.6,
+          "desv": 1.019803902718557
+        },
+        "espera_media_s": {
+          "media": 5.216622564080528,
+          "desv": 0.25170534183327453
+        },
+        "espera_p95_s": {
+          "media": 18.0,
+          "desv": 1.2649110640673518
+        },
+        "espera_max_s": {
+          "media": 49.0,
+          "desv": 11.331372379372237
+        },
+        "tiempo_perdido_s": {
+          "media": 11.008719553960853,
+          "desv": 0.3766650768288678
+        },
+        "puntuacion": {
+          "media": -514.0681338401639,
+          "desv": 18.902402110373007
+        },
+        "cambios": {
+          "media": 238.0,
+          "desv": 0.0
+        },
+        "pasos_emergencia_retenida": {
+          "media": 9.0,
+          "desv": 2.8284271247461903
+        }
+      },
+      "Actuado": {
+        "vehiculos": {
+          "media": 1525.6,
+          "desv": 0.4898979485566356
+        },
+        "terminados": {
+          "media": 1516.2,
+          "desv": 0.4
+        },
+        "espera_media_s": {
+          "media": 5.507104655909589,
+          "desv": 0.10619929086679868
+        },
+        "espera_p95_s": {
+          "media": 21.0,
+          "desv": 0.8944271909999159
+        },
+        "espera_max_s": {
+          "media": 47.2,
+          "desv": 3.4871191548325386
+        },
+        "tiempo_perdido_s": {
+          "media": 11.11709303740627,
+          "desv": 0.0944655130038531
+        },
+        "puntuacion": {
+          "media": -536.4756616411823,
+          "desv": 15.235271751405254
+        },
+        "cambios": {
+          "media": 183.0,
+          "desv": 1.8973665961010275
+        },
+        "pasos_emergencia_retenida": {
+          "media": 8.4,
+          "desv": 2.5768197453450252
+        }
+      },
+      "Max pressure": {
+        "vehiculos": {
+          "media": 1525.6,
+          "desv": 0.4898979485566356
+        },
+        "terminados": {
+          "media": 1516.6,
+          "desv": 0.8
+        },
+        "espera_media_s": {
+          "media": 5.199672388973637,
+          "desv": 0.13628439658307565
+        },
+        "espera_p95_s": {
+          "media": 18.6,
+          "desv": 0.4898979485566356
+        },
+        "espera_max_s": {
+          "media": 50.0,
+          "desv": 12.033287165193059
+        },
+        "tiempo_perdido_s": {
+          "media": 10.936133299529468,
+          "desv": 0.20135157564467726
+        },
+        "puntuacion": {
+          "media": -506.0962707822176,
+          "desv": 19.1987585521749
+        },
+        "cambios": {
+          "media": 220.2,
+          "desv": 1.7204650534085253
+        },
+        "pasos_emergencia_retenida": {
+          "media": 7.8,
+          "desv": 3.1874754901018454
+        }
+      },
+      "ATLAS": {
+        "vehiculos": {
+          "media": 1525.6,
+          "desv": 0.4898979485566356
+        },
+        "terminados": {
+          "media": 1516.2,
+          "desv": 0.9797958971132713
+        },
+        "espera_media_s": {
+          "media": 5.073002513804439,
+          "desv": 0.17472813417736666
+        },
+        "espera_p95_s": {
+          "media": 17.2,
+          "desv": 0.9797958971132713
+        },
+        "espera_max_s": {
+          "media": 48.4,
+          "desv": 5.388877434122992
+        },
+        "tiempo_perdido_s": {
+          "media": 10.979229285606857,
+          "desv": 0.2720873859543549
+        },
+        "puntuacion": {
+          "media": -481.887159325797,
+          "desv": 20.627830830234394
+        },
+        "cambios": {
+          "media": 236.8,
+          "desv": 0.4
+        },
+        "pasos_emergencia_retenida": {
+          "media": 5.2,
+          "desv": 0.7483314773547882
+        }
+      }
+    }
+  }
+}

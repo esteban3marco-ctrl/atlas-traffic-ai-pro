@@ -4,6 +4,44 @@ All notable changes to ATLAS Pro are documented here.
 
 ---
 
+## [4.1] - December 2026
+
+### Honest benchmark, fixed environment
+
+#### Fixed
+
+- **Signal control:** the junction's built-in fixed program kept running underneath every controller, so "keep" did not keep. The environment now holds each green until a change is requested, and a change always goes green, yellow, all-red, green.
+- **Observation:** every lane of each approach is read (only one of two was). Features use a fixed scale instead of a running normalisation that restarted with every episode.
+- **Emergency vehicles:** they were never detected (the code looked for "emergency", the vehicles are called "emergencia" and "ambulancia"). They are detected now, shown to the agent, and holding one is always penalised. Before, a negative weight turned the penalty into a bonus.
+- **Throughput and episode length:** throughput counts the whole step, and the step counter no longer survives `reset()`.
+- **Baselines:** fixed time, Webster, actuated and max pressure read the real state of the signal instead of keeping their own count, which drifted.
+- **Agent:** the value range of the distributional head did not reach the online network; added a plain Double DQN path; the C51 projection is vectorised; checkpoints record their architecture and `DuelingDDQNAgent.from_checkpoint` rebuilds it, so the February models load again.
+- **Training:** failed episodes are no longer swallowed. Running out of time is not treated as a terminal state.
+- **Docs:** removed result and cost figures with nothing behind them, and the mention of SIL-4 certification. ATLAS is not certified.
+
+#### Added
+
+- `benchmark.py`: comparison measured in mean waiting time per vehicle from SUMO's own trip records, fixed seeds, all methods through the same environment.
+- `train.py`: training on all single-junction scenarios with sensor noise and varying demand; the best model is chosen on separate validation seeds.
+- `checkpoints_v2/atlas_v2.pt` and `benchmarks/`: the model and raw results behind the README table.
+- Tests for the environment (run where SUMO is installed).
+- **Several junctions.** The environment controls any number of signals, reads each one's approaches from the network geometry and can show every signal what its neighbours are doing. New networks (`arteria4`, `malla3x3`, `malla2x4`, built by `scripts/make_network_scenarios.py`), `benchmark_network.py` with a green-wave baseline, `train_network.py` and the coordinated model `checkpoints_v2/atlas_red.pt`.
+- `atlas/observation.py`: the single definition of what the model is fed. The camera pipeline (`to_observation`), the inference engine and `ntcip_adapter.read_state` now build that same observation, and the engine loads whatever network the checkpoint was trained with.
+- The demo dashboards and the demo metrics of `api_produccion.py` say on screen and in every message that their figures are generated, not measured. `certificaciones.py` states that it is a checklist, not a certification.
+
+#### Removed from the repository
+
+- Local tool configuration with an API key, commercial and outreach material, generated image datasets (1.7 GB), a committed virtual environment, runtime logs and debug dumps.
+
+#### Known gaps
+
+- The coordinated model beats the junction-by-junction methods on the networks it was trained on, loses to a green wave on a straight arterial, and shows no advantage on a network it never saw.
+- The production path (camera, controller adapters, inference engine) has never run against real hardware. It now feeds the model the right observation, but camera wait times and detector queues are estimates.
+- The QMIX code (`multi_interseccion.py`) is not benchmarked.
+- The scenario `emergencias` contains no emergency vehicles; `simple_emergencias` does.
+
+---
+
 ## [4.0] - February 2026
 
 ### Current Production Release
@@ -26,11 +64,7 @@ This is the current stable release with full QMIX multi-agent coordination and M
 
 #### Improved
 
-- **Performance:** 35-45% reduction in average vehicle wait times
-- **CO2 Reduction:** 15-22% reduction in emissions vs baseline
-- **Scalability:** Tested and verified for 500+ intersections
-- **Installation:** Reduced from 6-12 months (legacy) to 2-4 weeks
-- **Cost Efficiency:** 60-70% cheaper than competitive systems
+- **Performance:** lower average wait than fixed timing in SUMO simulation (see the benchmark in the README; no field data)
 
 #### Fixed
 

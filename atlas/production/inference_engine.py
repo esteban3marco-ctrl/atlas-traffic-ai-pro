@@ -51,7 +51,12 @@ class ProductionConfig:
     mode: str = "shadow"                    # live, shadow, demo
 
     # AI Model
-    model_path: str = "checkpoints_extended/atlas_best.pt"
+    model_path: str = "checkpoints_v2/atlas_v2.pt"
+    # "v2": the layout in atlas/observation.py, actions keep / north-south / east-west.
+    # "legacy": the February layout, where the action is the phase to show.
+    observation_layout: str = "v2"
+    min_green_s: float = 10.0
+    max_green_s: float = 60.0
     state_dim: int = 26
     action_dim: int = 4
     hidden_dims: List[int] = field(default_factory=lambda: [256, 256, 128])
@@ -307,7 +312,8 @@ class InferenceEngine:
 
         if os.path.exists(self.config.model_path):
             try:
-                self.agent.load(self.config.model_path)
+                # Rebuild the network the checkpoint was trained with
+                self.agent = DuelingDDQNAgent.from_checkpoint(self.config.model_path, device="cpu")
                 logger.info(f"  Model loaded successfully: {self.config.model_path}")
             except Exception as e:
                 logger.error(f"  CRITICAL: Error loading state_dict for {self.config.model_path}: {e}")
@@ -382,10 +388,20 @@ class InferenceEngine:
 
         # 1. Get state from cameras
         phase_duration = time.time() - self.phase_start_time
-        state_vector = self.camera_pipeline.get_state_vector(
-            current_phase=self.current_phase,
-            phase_duration=phase_duration,
-        )
+        v2 = self.config.observation_layout == "v2"
+        if v2:
+            # Even phases show north-south, odd phases east-west
+            state_vector = self.camera_pipeline.get_observation(
+                green_index=self.current_phase % 2,
+                seconds_in_green=phase_duration,
+                min_green=self.config.min_green_s,
+                max_green=self.config.max_green_s,
+            )
+        else:
+            state_vector = self.camera_pipeline.get_state_vector(
+                current_phase=self.current_phase,
+                phase_duration=phase_duration,
+            )
 
         if state_vector is None:
             logger.warning("No camera state available")
@@ -393,6 +409,11 @@ class InferenceEngine:
 
         # 2. AI decision + XAI saliency
         ai_action, saliency = self.agent.select_action(state_vector, evaluate=True, return_xai=True)
+        if v2:
+            # The model answers keep / north-south / east-west; the rest of
+            # this loop works with the phase to show
+            from atlas.observation import action_to_green
+            ai_action = action_to_green(int(ai_action), self.current_phase % 2)
 
         # 2.5 Demo Heuristic (Make it look smart in demo mode)
         if self.config.mode == "demo":
@@ -427,7 +448,7 @@ class InferenceEngine:
             ai_action, controller_status, self.current_phase
         )
         
-        # Secondary Watchdog (SIL-4 Protocol)
+        # Secondary Watchdog
         final_action = watchdog.validate_action(
             final_action, self.current_phase, 
             is_emergency_vehicle_detected=False # Expand this with camera logic later

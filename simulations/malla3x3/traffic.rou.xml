@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="coche" accel="2.6" decel="4.5" sigma="0.5" length="5" maxSpeed="50" color="yellow"/>
+    <vType id="moto" accel="4.0" decel="6.0" sigma="0.5" length="2.2" maxSpeed="60" color="blue"/>
+    <vType id="bus" accel="1.2" decel="4.0" sigma="0.3" length="12" maxSpeed="30" color="green"/>
+    <vType id="emergencia" accel="3.5" decel="5.0" sigma="0.2" length="6" maxSpeed="70" color="red" vClass="emergency"/>
+    <route id="we0" edges="W0_J00 J00_J01 J01_J02 J02_E0"/>
+    <route id="ew0" edges="E0_J02 J02_J01 J01_J00 J00_W0"/>
+    <route id="we0_moto" edges="W0_J00 J00_J01 J01_J02 J02_E0"/>
+    <route id="we1" edges="W1_J10 J10_J11 J11_J12 J12_E1"/>
+    <route id="ew1" edges="E1_J12 J12_J11 J11_J10 J10_W1"/>
+    <route id="we1_moto" edges="W1_J10 J10_J11 J11_J12 J12_E1"/>
+    <route id="we2" edges="W2_J20 J20_J21 J21_J22 J22_E2"/>
+    <route id="ew2" edges="E2_J22 J22_J21 J21_J20 J20_W2"/>
+    <route id="we2_moto" edges="W2_J20 J20_J21 J21_J22 J22_E2"/>
+    <route id="sn0" edges="S0_J00 J00_J10 J10_J20 J20_N0"/>
+    <route id="ns0" edges="N0_J20 J20_J10 J10_J00 J00_S0"/>
+    <route id="sn1" edges="S1_J01 J01_J11 J11_J21 J21_N1"/>
+    <route id="ns1" edges="N1_J21 J21_J11 J11_J01 J01_S1"/>
+    <route id="sn2" edges="S2_J02 J02_J12 J12_J22 J22_N2"/>
+    <route id="ns2" edges="N2_J22 J22_J12 J12_J02 J02_S2"/>
+    <route id="turn_r00" edges="W0_J00 J00_S0"/>
+    <route id="turn_l00" edges="W0_J00 J00_J10 J10_J20 J20_N0"/>
+    <route id="turn_r01" edges="W0_J00 J00_J01 J01_S1"/>
+    <route id="turn_l01" edges="W0_J00 J00_J01 J01_J11 J11_J21 J21_N1"/>
+    <route id="turn_r02" edges="W0_J00 J00_J01 J01_J02 J02_S2"/>
+    <route id="turn_l02" edges="W0_J00 J00_J01 J01_J02 J02_J12 J12_J22 J22_N2"/>
+    <route id="turn_r10" edges="W1_J10 J10_J00 J00_S0"/>
+    <route id="turn_l10" edges="W1_J10 J10_J20 J20_N0"/>
+    <route id="turn_r11" edges="W1_J10 J10_J11 J11_J01 J01_S1"/>
+    <route id="turn_l11" edges="W1_J10 J10_J11 J11_J21 J21_N1"/>
+    <route id="turn_r12" edges="W1_J10 J10_J11 J11_J12 J12_J02 J02_S2"/>
+    <route id="turn_l12" edges="W1_J10 J10_J11 J11_J12 J12_J22 J22_N2"/>
+    <route id="turn_r20" edges="W2_J20 J20_J10 J10_J00 J00_S0"/>
+    <route id="turn_l20" edges="W2_J20 J20_N0"/>
+    <route id="turn_r21" edges="W2_J20 J20_J21 J21_J11 J11_J01 J01_S1"/>
+    <route id="turn_l21" edges="W2_J20 J20_J21 J21_N1"/>
+    <route id="turn_r22" edges="W2_J20 J20_J21 J21_J22 J22_J12 J12_J02 J02_S2"/>
+    <route id="turn_l22" edges="W2_J20 J20_J21 J21_J22 J22_N2"/>
+    <route id="emergencia_we" edges="W1_J10 J10_J11 J11_J12 J12_E1"/>
+    <flow id="f_we0" type="coche" route="we0" begin="0" end="3600" vehsPerHour="450" departLane="best"/>
+    <flow id="f_ew0" type="coche" route="ew0" begin="0" end="3600" vehsPerHour="400" departLane="best"/>
+    <flow id="f_we0_moto" type="moto" route="we0_moto" begin="0" end="3600" vehsPerHour="36" departLane="best"/>
+    <flow id="f_we1" type="coche" route="we1" begin="0" end="3600" vehsPerHour="450" departLane="best"/>
+    <flow id="f_ew1" type="coche" route="ew1" begin="0" end="3600" vehsPerHour="400" departLane="best"/>
+    <flow id="f_we1_moto" type="moto" route="we1_moto" begin="0" end="3600" vehsPerHour="36" departLane="best"/>
+    <flow id="f_we2" type="coche" route="we2" begin="0" end="3600" vehsPerHour="450" departLane="best"/>
+    <flow id="f_ew2" type="coche" route="ew2" begin="0" end="3600" vehsPerHour="400" departLane="best"/>
+    <flow id="f_we2_moto" type="moto" route="we2_moto" begin="0" end="3600" vehsPerHour="36" departLane="best"/>
+    <flow id="f_sn0" type="coche" route="sn0" begin="0" end="3600" vehsPerHour="350" departLane="best"/>
+    <flow id="f_ns0" type="coche" route="ns0" begin="0" end="3600" vehsPerHour="300" departLane="best"/>
+    <flow id="f_sn1" type="coche" route="sn1" begin="0" end="3600" vehsPerHour="350" departLane="best"/>
+    <flow id="f_ns1" type="coche" route="ns1" begin="0" end="3600" vehsPerHour="300" departLane="best"/>
+    <flow id="f_sn2" type="coche" route="sn2" begin="0" end="3600" vehsPerHour="350" departLane="best"/>
+    <flow id="f_ns2" type="coche" route="ns2" begin="0" end="3600" vehsPerHour="300" departLane="best"/>
+    <flow id="f_turn_r00" type="coche" route="turn_r00" begin="0" end="3600" vehsPerHour="15" departLane="best"/>
+    <flow id="f_turn_l00" type="coche" route="turn_l00" begin="0" end="3600" vehsPerHour="8" departLane="best"/>
+    <flow id="f_turn_r01" type="coche" route="turn_r01" begin="0" end="3600" vehsPerHour="15" departLane="best"/>
+    <flow id="f_turn_l01" type="coche" route="turn_l01" begin="0" end="3600" vehsPerHour="8" departLane="best"/>
+    <flow id="f_turn_r02" type="coche" route="turn_r02" begin="0" end="3600" vehsPerHour="15" departLane="best"/>
+    <flow id="f_turn_l02" type="coche" route="turn_l02" begin="0" end="3600" vehsPerHour="8" departLane="best"/>
+    <flow id="f_turn_r10" type="coche" route="turn_r10" begin="0" end="3600" vehsPerHour="15" departLane="best"/>
+    <flow id="f_turn_l10" type="coche" route="turn_l10" begin="0" end="3600" vehsPerHour="8" departLane="best"/>
+    <flow id="f_turn_r11" type="coche" route="turn_r11" begin="0" end="3600" vehsPerHour="15" departLane="best"/>
+    <flow id="f_turn_l11" type="coche" route="turn_l11" begin="0" end="3600" vehsPerHour="8" departLane="best"/>
+    <flow id="f_turn_r12" type="coche" route="turn_r12" begin="0" end="3600" vehsPerHour="15" departLane="best"/>
+    <flow id="f_turn_l12" type="coche" route="turn_l12" begin="0" end="3600" vehsPerHour="8" departLane="best"/>
+    <flow id="f_turn_r20" type="coche" route="turn_r20" begin="0" end="3600" vehsPerHour="15" departLane="best"/>
+    <flow id="f_turn_l20" type="coche" route="turn_l20" begin="0" end="3600" vehsPerHour="8" departLane="best"/>
+    <flow id="f_turn_r21" type="coche" route="turn_r21" begin="0" end="3600" vehsPerHour="15" departLane="best"/>
+    <flow id="f_turn_l21" type="coche" route="turn_l21" begin="0" end="3600" vehsPerHour="8" departLane="best"/>
+    <flow id="f_turn_r22" type="coche" route="turn_r22" begin="0" end="3600" vehsPerHour="15" departLane="best"/>
+    <flow id="f_turn_l22" type="coche" route="turn_l22" begin="0" end="3600" vehsPerHour="8" departLane="best"/>
+    <flow id="f_emergencia" type="emergencia" route="emergencia_we" begin="120" end="3600" period="600" departLane="best"/>
+</routes>

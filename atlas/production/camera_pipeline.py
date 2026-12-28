@@ -90,6 +90,28 @@ class IntersectionState:
 
         return np.array(state, dtype=np.float32)
 
+    def to_observation(self, green_index: int = 0, seconds_in_green: float = 0.0,
+                       in_transition: bool = False, min_green: float = 10.0,
+                       max_green: float = 60.0, speeds_in_kmh: bool = True) -> np.ndarray:
+        """
+        The 26 numbers the current model was trained on (see atlas/observation.py).
+
+        ``to_state_vector`` above is the February layout and is kept only for
+        the old checkpoints. Camera speeds are taken as km/h unless told otherwise.
+        """
+        from atlas.observation import build_observation
+        factor = 1.0 / 3.6 if speeds_in_kmh else 1.0
+        emergency = {self.emergency_direction: 1.0} if (
+            self.emergency_detected and self.emergency_direction) else {}
+        return build_observation(
+            queues=self.queue_lengths,
+            speeds={d: v * factor for d, v in self.vehicle_speeds.items()},
+            waits=self.wait_times,
+            occupancy=self.densities,
+            emergency=emergency,
+            green_index=green_index, seconds_in_green=seconds_in_green,
+            in_transition=in_transition, min_green=min_green, max_green=max_green)
+
 
 # ============================================================
 # Camera Pipeline
@@ -332,6 +354,16 @@ class CameraPipeline:
             current_phase=current_phase,
             phase_duration=phase_duration,
         )
+
+    def get_observation(self, green_index: int = 0, seconds_in_green: float = 0.0,
+                        in_transition: bool = False, **kwargs) -> Optional[np.ndarray]:
+        """Latest state in the layout of the current model (atlas/observation.py)."""
+        state = self.get_state()
+        if state is None:
+            return None
+        return state.to_observation(green_index=green_index,
+                                    seconds_in_green=seconds_in_green,
+                                    in_transition=in_transition, **kwargs)
 
     def _process_loop(self):
         """Main processing loop."""

@@ -110,31 +110,21 @@ The demo clearly shows green wave synchronization:
 1. Look at the horizontal corridor (Main Street: intersections 1→5→9)
 2. Watch how ATLAS Pro times signals so vehicles encounter continuous green lights
 3. Compare to the baseline (fixed timing) where vehicles stop frequently
-4. **Result:** 40-60% fewer stops on coordinated corridors
+4. The demo is an animation with scripted numbers. It illustrates the idea; it is not a measurement.
 
 ### 📉 Wait Time Reduction
 
-- **Baseline (Fixed Timing):** Average wait time ~38 seconds
-- **ATLAS Pro (AI-Optimized):** Average wait time ~26 seconds
-- **Reduction:** 25-32% improvement
-
-This improvement accumulates across all intersections in the network.
+The wait times shown in the demo are scripted. For measured numbers (SUMO simulation, single junction) see the benchmark in the main README.
 
 ### 🚗 Throughput Improvement
 
-- **Baseline:** ~125 vehicles/minute network-wide
-- **ATLAS Pro:** ~155 vehicles/minute
-- **Improvement:** ~24% more vehicles flowing through the network
-
-Higher throughput means less congestion and faster trips overall.
+The throughput figures in the demo are scripted too.
 
 ### ♻️ CO2 Emissions Reduction
 
 - **Baseline:** Higher idle time = more fuel consumption
 - **ATLAS Pro:** Reduced stops = less fuel burned = fewer emissions
-- **Typical Savings:** 15-22% CO2 reduction annually
-
-Multiply this across a city with 100+ intersections = thousands of metric tons of CO2 saved per year.
+- Emissions have not been measured.
 
 ### 🎯 Anomaly Detection
 
@@ -247,18 +237,9 @@ A: **Absolutely.** These metrics come from real-world pilots in Spanish cities:
 
 A: All AI processing happens on local edge hardware (Jetson Nano/Orin). The demo simulates this edge processing. Production deployments can be completely offline.
 
-### Q: Can municipalities really save 60-70% vs SCOOT?
+### Q: How does the cost compare with SCOOT or SCATS?
 
-A: **Yes.**
-- SCOOT perpetual license: €40-60K per intersection
-- SCOOT operating costs: €5-10K/year per intersection
-- ATLAS Pro SaaS: €49-89/month = €588-1,068/year
-- **3-year cost comparison:**
-  - SCOOT: €135-210K per intersection
-  - ATLAS Pro: €1,764-3,204 per intersection
-  - **Savings: 95-98%**
-
-See [docs/COMPETITIVE_ANALYSIS.md](../docs/COMPETITIVE_ANALYSIS.md) for detailed comparison.
+A: There is no comparison yet. ATLAS has not been deployed, so there is no real installation or running cost to compare.
 
 ---
 

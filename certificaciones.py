@@ -1,8 +1,11 @@
 """
 ATLAS Pro Certification Compliance Module
 
-Comprehensive certification compliance checker for ATLAS Pro traffic system.
-Validates compliance with EN 12675, NTCIP 1202, ISO 27001, and XAI audit standards.
+IMPORTANT: this is NOT a certification. ATLAS holds no certification of any
+kind (no EN 12675, NTCIP 1202, ISO 27001 or SIL level). This script is a
+checklist that compares values written in this same file against thresholds
+taken from those standards, so a "PASS" here only means the checklist item is
+filled in. A real certification needs an accredited body and real hardware.
 
 Author: ATLAS Pro Development Team
 Version: 1.0.0

@@ -120,14 +120,15 @@ Week 13: Evaluation
 
 ### Pilot Success Criteria
 
-| Metric | Target | Typical Result |
-|--------|--------|---|
-| System Availability | > 99% | 99.8% |
-| Avg Wait Time Reduction | 20-25% | 28-32% |
-| Peak Period Flow (+%) | 15-20% | 18-24% |
-| Incident Detection | > 90% | 94% |
-| Controller Compatibility | 100% | 100% |
-| Operations Team Proficiency | 4/5 stars | 4.6/5 |
+> ATLAS has not been deployed at a real junction. These are targets a pilot
+> would have to prove, not results.
+
+| Metric | Target |
+|--------|--------|
+| System Availability | > 99% |
+| Avg Wait Time Reduction | to be measured against the existing plan |
+| Incident Detection | > 90% |
+| Controller Compatibility | to be verified per controller model |
 
 ---
 
@@ -465,7 +466,7 @@ Low            | < 5 days       | Document
 PHASE 1: Pilot (Week 1-12)
 ├─ 15-25 intersections (sample across city)
 ├─ Prove concept locally
-└─ Expected results: -25-35% wait times
+└─ Goal: measure wait times against the existing plan
 
 PHASE 2: Corridor (Month 4-5)
 ├─ Expand successful pilot zone
@@ -477,12 +478,12 @@ PHASE 3: District (Month 6-9)
 ├─ Roll out to full district/zone
 ├─ 100-150 intersections
 ├─ QMIX multi-agent coordination active
-└─ Realization: 30-40% systemwide wait time reduction
+└─ Goal: measure systemwide wait time against the previous plan
 
 PHASE 4: City-Wide (Month 10-15)
 ├─ Remaining intersections
 ├─ Full ATLAS network optimization
-└─ Maximum benefits: 35-45% reduction achieved
+└─ Goal: full-network results, measured
 ```
 
 ### Timeline & Resource Planning

@@ -70,28 +70,31 @@ class AgentConfig:
 class RewardConfig:
     """Configuration for multi-objective reward function."""
     
-    # Weights for each component
-    wait_time_weight: float = -0.6    # Increased from -0.4
-    queue_length_weight: float = -0.3
-    throughput_weight: float = 0.5    # Increased from 0.3
-    speed_weight: float = 0.2         # Increased from 0.1
-    emergency_weight: float = 5.0
-    
+    # Weights for each component. The wait term is fed with the standstill
+    # really added during the step, so it is the one that tracks what a
+    # driver suffers; the rest only break ties.
+    wait_time_weight: float = -0.25
+    queue_length_weight: float = -0.1
+    throughput_weight: float = 0.1
+    speed_weight: float = 0.0
+    emergency_weight: float = 5.0     # size of the penalty while an emergency vehicle is held
+
     # Fairness (Jain's index)
-    fairness_weight: float = -0.15
-    
+    fairness_weight: float = -0.1
+
     # Emissions proxy
-    emissions_weight: float = -0.05
-    
+    emissions_weight: float = 0.0
+
     # Phase change penalty (discourage excessive switching)
-    phase_change_penalty: float = -0.5
-    
+    phase_change_penalty: float = -0.3
+
     # Reward clipping
     clip_min: float = -20.0
     clip_max: float = 20.0
     
-    # Normalization
-    normalize: bool = True
+    # Running normalization (off by default: it restarts with every new
+    # environment, which makes the same state score differently over time)
+    normalize: bool = False
 
 
 @dataclass
@@ -101,8 +104,11 @@ class EnvironmentConfig:
     # SUMO settings
     sumo_cfg_file: str = "simulations/simple/simulation.sumocfg"
     gui: bool = False
-    step_length: float = 0.1        # SUMO step length in seconds
+    step_length: float = 1.0        # SUMO step length in seconds
     delta_time: int = 5             # Seconds between agent decisions
+    seed: Optional[int] = None      # Fixed SUMO seed (None = random)
+    tripinfo_output: Optional[str] = None  # Write per-vehicle trip data here
+    depart_jitter: float = 0.0      # Random offset (s) on departures, so seeds differ
     is_multi_agent: bool = False    # Enable MARL coordination
     
     # Intersection
@@ -118,8 +124,8 @@ class EnvironmentConfig:
     # Phase constraints
     min_green_time: float = 10.0    # Minimum green phase duration (seconds)
     max_green_time: float = 60.0    # Maximum green phase duration (seconds)
-    yellow_time: float = 4.0        # Yellow phase duration (seconds)
-    all_red_time: float = 2.0       # All-red clearance interval (seconds)
+    yellow_time: float = 3.0        # Yellow phase duration (seconds)
+    all_red_time: float = 1.0       # All-red clearance interval (seconds)
     
     # Edge names for each direction
     edges: Dict[str, str] = field(default_factory=lambda: {
@@ -130,6 +136,14 @@ class EnvironmentConfig:
     # Domain Randomization (Sim-to-Real robustness)
     use_domain_randomization: bool = True
     noise_level: float = 0.05        # 5% observation noise
+    randomize_demand: bool = False   # Scale traffic volume at random per episode
+    demand_range: Tuple[float, float] = (0.7, 1.3)
+    normalize_observations: bool = False  # Running z-score (off: fixed scaling)
+
+    # Several junctions
+    auto_layout: bool = False         # Read each signal's approaches from the network geometry
+    neighbor_features: bool = False   # Append what the neighbouring signals are doing (+20 features)
+    cooperation: float = 0.5          # Weight of the neighbours' delay in each signal's own reward
     latency_range: Tuple[int, int] = (0, 2)  # Delay in decision steps
     
     # Curriculum learning
@@ -142,8 +156,8 @@ class EnvironmentConfig:
     ])
     
     # Simulation limits
-    max_steps: int = 3600           # Max simulation steps per episode
-    warmup_steps: int = 100         # Steps before agent starts acting
+    max_steps: int = 3600           # Episode length in simulated seconds
+    warmup_steps: int = 100         # Simulated seconds before the agent starts acting
 
 
 @dataclass
@@ -208,8 +222,9 @@ class TrainingConfig:
 
         env_data = data.pop('environment', {})
         # Restore tuples from lists (YAML only has lists)
-        if 'latency_range' in env_data and isinstance(env_data['latency_range'], list):
-            env_data['latency_range'] = tuple(env_data['latency_range'])
+        for key in ('latency_range', 'demand_range'):
+            if key in env_data and isinstance(env_data[key], list):
+                env_data[key] = tuple(env_data[key])
         if 'map_coordinates' in env_data:
             env_data['map_coordinates'] = {
                 k: tuple(v) if isinstance(v, list) else v

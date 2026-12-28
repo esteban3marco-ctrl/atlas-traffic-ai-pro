@@ -270,7 +270,11 @@ class DuelingNetwork(nn.Module):
         else:
             dist = self.q_head(features).view(-1, self.action_dim, self.num_atoms)
         
-        prob_dist = F.softmax(dist, dim=-1)
+        if self.num_atoms == 1:
+            # Plain (non-distributional) Q-values, shaped [B, A, 1]
+            prob_dist = dist
+        else:
+            prob_dist = F.softmax(dist, dim=-1)
         
         if return_attn:
             return prob_dist, attn_weights
@@ -279,6 +283,8 @@ class DuelingNetwork(nn.Module):
     def get_q_values(self, state: torch.Tensor) -> torch.Tensor:
         """Σ (prob * support)"""
         dist = self.forward(state)
+        if self.num_atoms == 1:
+            return dist.squeeze(-1)
         q_values = (dist * self.support).sum(dim=2)
         return q_values
 
