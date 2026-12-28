@@ -15,7 +15,23 @@
 
 ### AI-powered smart city traffic management integrating 5 ML models
 
-ATLAS (Adaptive Traffic Light Automation System) is a production-ready intelligent traffic control platform that combines computer vision, deep reinforcement learning, and multi-agent coordination to optimize traffic flow across entire urban networks. Trained on Kaggle with Tesla P100 GPUs, ATLAS reduces average wait times by 25-35% and CO2 emissions by 15-22% compared to traditional fixed-timing systems.
+ATLAS (Adaptive Traffic Light Automation System) is a prototype for intelligent traffic control that combines computer vision, deep reinforcement learning, and multi-agent coordination. The agents are trained in the SUMO traffic simulator.
+
+**So far ATLAS has only been tested in simulation, not at a real junction.**
+
+### Simulation benchmark
+
+One simulated 4-way intersection in SUMO, 5 runs per method. The score is the total reward per run (queues, waiting time, throughput, fairness, emissions and phase changes combined). Closer to zero is better.
+
+| Method | Mean score | Std |
+|--------|-----------|-----|
+| ATLAS (Dueling DDQN) | -60.3 | 9.1 |
+| Max pressure | -242.1 | 6.5 |
+| Actuated | -332.0 | 38.0 |
+| Fixed time | -569.2 | 4.5 |
+| Webster | -604.6 | 7.6 |
+
+The agent was trained on this same score, so these numbers don't translate directly into less waiting time or lower emissions. Code: [`train_extended.py`](train_extended.py). Results: [`checkpoints_extended/benchmark_results.json`](checkpoints_extended/benchmark_results.json).
 
 ---
 
@@ -78,7 +94,7 @@ ATLAS (Adaptive Traffic Light Automation System) is a production-ready intellige
 │                              │                                             │
 │                              ▼                                             │
 │   ┌──────────────────────────────────────────────────────────────┐         │
-│   │                 PRODUCTION LAYER                             │         │
+│   │                 OPERATIONS LAYER                             │         │
 │   │                                                              │         │
 │   │  Safety Watchdog ─► Controller Interface ─► NTCIP/Modbus    │         │
 │   │  XAI Engine      ─► Dashboard (FastAPI)  ─► WebSocket UI    │         │
@@ -148,7 +164,7 @@ atlas-traffic-ai-pro/
 - **QMIX multi-agent** coordination for city-scale deployment (50-500+ intersections)
 - **MUSE metacognition engine** providing human-readable decision explanations
 - **Safety watchdog** with automatic fallback to fixed timing on AI failure
-- **NTCIP / Modbus / REST / GPIO** controller interfaces for real hardware
+- **NTCIP / Modbus / REST / GPIO** controller interfaces, not yet tested on real hardware
 - **Edge-first design** targeting < 50ms inference on Jetson Nano via ONNX Runtime
 - **12 SUMO simulation scenarios** covering intersections, avenues, emergencies, and events
 
@@ -214,7 +230,7 @@ python main.py --modo demo
 # Live SUMO simulation with web dashboard
 python demo_live_sumo_web.py
 
-# Production mode with real controllers
+# Mode for real controllers (untested on real hardware)
 python main.py --modo produccion
 ```
 
@@ -312,15 +328,15 @@ ATLAS is under active development. Current version: **v4.0**
 
 | Feature | Status |
 |---------|--------|
-| D3QN Agent | Production |
-| PPO Agent | Production |
-| QMIX Multi-Agent | Production |
-| SUMO Integration | Production |
-| YOLO Detection | Production |
-| NTCIP Controller | Production |
-| Safety Watchdog | Production |
-| XAI / MUSE Engine | Production |
-| Web Dashboard | Production |
+| D3QN Agent | Tested in simulation |
+| PPO Agent | Prototype |
+| QMIX Multi-Agent | Prototype |
+| SUMO Integration | Working in simulation |
+| YOLO Detection | Prototype |
+| NTCIP Controller | Prototype, untested on real hardware |
+| Safety Watchdog | Prototype |
+| XAI / MUSE Engine | Prototype |
+| Web Dashboard | Prototype |
 | Edge Deployment (ONNX) | Beta |
 
 ---
