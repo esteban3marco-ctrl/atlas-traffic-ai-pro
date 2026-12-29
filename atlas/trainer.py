@@ -181,7 +181,8 @@ class Trainer:
         """Create training environment (SUMO or Mock)."""
         cfg_file = self.config.environment.sumo_cfg_file
         
-        if os.path.exists(cfg_file):
+        from atlas.sumo_env import sumo_available
+        if os.path.exists(cfg_file) and sumo_available():
             from atlas.sumo_env import ATLASTrafficEnv
             return ATLASTrafficEnv(
                 env_config=self.config.environment,
@@ -189,7 +190,9 @@ class Trainer:
                 episode_number=episode,
             )
         else:
-            logger.warning(f"SUMO config not found: {cfg_file}. Using MockTrafficEnv.")
+            reason = "SUMO is not installed" if os.path.exists(cfg_file) \
+                else f"SUMO config not found: {cfg_file}"
+            logger.warning(f"{reason}. Using MockTrafficEnv: results are NOT traffic results.")
             from atlas.sumo_env import MockTrafficEnv
             return MockTrafficEnv(
                 state_dim=self.config.agent.state_dim,
@@ -339,8 +342,9 @@ class Trainer:
                 next_obs, reward, terminated, truncated, info = env.step(action)
                 done = terminated or truncated
                 
-                # Store transition
-                self.agent.store_transition(obs, action, reward, next_obs, done)
+                # Store transition. Running out of time is not a real ending,
+                # so only a true termination cuts the value off.
+                self.agent.store_transition(obs, action, reward, next_obs, terminated)
                 
                 # Train
                 loss = self.agent.train_step()
@@ -452,8 +456,12 @@ class Trainer:
         results["atlas_ai"] = float(np.mean(agent_rewards))
         
         # Evaluate baselines
+        # Baselines read the signal's real state from the observation, as the agent does
+        env_cfg = self.config.environment
         for name in BASELINES:
-            baseline = get_baseline(name)
+            baseline = get_baseline(
+                name, from_observation=True, max_green_time=env_cfg.max_green_time,
+                decision_interval=int(env_cfg.delta_time))
             baseline_rewards = []
             
             for ep in range(n_episodes):

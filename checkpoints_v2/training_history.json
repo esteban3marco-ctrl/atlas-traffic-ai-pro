@@ -1,0 +1,3091 @@
+{
+ "args": {
+  "episodes": 330,
+  "horizon": 1800,
+  "noise": 0.05,
+  "lr": 0.0003,
+  "gamma": 0.95,
+  "seed": 2,
+  "eval_every": 11,
+  "out": "checkpoints_v2/semilla2",
+  "scenarios": [
+   "simple",
+   "simple_hora_punta",
+   "simple_noche",
+   "hora_punta",
+   "noche",
+   "simple_emergencias",
+   "emergencias",
+   "evento",
+   "complejo",
+   "avenida",
+   "cruce_t"
+  ],
+  "threads": 1,
+  "train_every": 2
+ },
+ "episodes": [
+  {
+   "episode": 1,
+   "scenario": "simple",
+   "reward": -572.7990673210636,
+   "steps": 354,
+   "delay_s": 8197.0,
+   "changes": 65
+  },
+  {
+   "episode": 2,
+   "scenario": "simple_hora_punta",
+   "reward": -2602.330387003773,
+   "steps": 354,
+   "delay_s": 36263.0,
+   "changes": 55
+  },
+  {
+   "episode": 3,
+   "scenario": "simple_noche",
+   "reward": -200.08752358903013,
+   "steps": 354,
+   "delay_s": 2422.0,
+   "changes": 53
+  },
+  {
+   "episode": 4,
+   "scenario": "hora_punta",
+   "reward": -4571.122932771207,
+   "steps": 354,
+   "delay_s": 66747.0,
+   "changes": 50
+  },
+  {
+   "episode": 5,
+   "scenario": "noche",
+   "reward": -253.88844274160368,
+   "steps": 354,
+   "delay_s": 3659.0,
+   "changes": 55
+  },
+  {
+   "episode": 6,
+   "scenario": "simple_emergencias",
+   "reward": -974.9595510816769,
+   "steps": 354,
+   "delay_s": 7955.0,
+   "changes": 54
+  },
+  {
+   "episode": 7,
+   "scenario": "emergencias",
+   "reward": -376.9810123179744,
+   "steps": 354,
+   "delay_s": 5932.0,
+   "changes": 57
+  },
+  {
+   "episode": 8,
+   "scenario": "evento",
+   "reward": -398.77620243684663,
+   "steps": 354,
+   "delay_s": 6600.0,
+   "changes": 110
+  },
+  {
+   "episode": 9,
+   "scenario": "complejo",
+   "reward": -480.6613475806971,
+   "steps": 354,
+   "delay_s": 8028.0,
+   "changes": 100
+  },
+  {
+   "episode": 10,
+   "scenario": "avenida",
+   "reward": -331.42339528476305,
+   "steps": 354,
+   "delay_s": 5462.0,
+   "changes": 98
+  },
+  {
+   "episode": 11,
+   "scenario": "cruce_t",
+   "reward": -3440.022996979983,
+   "steps": 354,
+   "delay_s": 49464.0,
+   "changes": 66
+  },
+  {
+   "episode": 12,
+   "scenario": "simple",
+   "reward": -282.3926242561104,
+   "steps": 354,
+   "delay_s": 4575.0,
+   "changes": 79
+  },
+  {
+   "episode": 13,
+   "scenario": "simple_hora_punta",
+   "reward": -970.4181489507448,
+   "steps": 354,
+   "delay_s": 15073.0,
+   "changes": 97
+  },
+  {
+   "episode": 14,
+   "scenario": "simple_noche",
+   "reward": -109.3934924159454,
+   "steps": 354,
+   "delay_s": 1121.0,
+   "changes": 84
+  },
+  {
+   "episode": 15,
+   "scenario": "hora_punta",
+   "reward": -5687.219971155397,
+   "steps": 354,
+   "delay_s": 89063.0,
+   "changes": 65
+  },
+  {
+   "episode": 16,
+   "scenario": "noche",
+   "reward": -133.8065961979007,
+   "steps": 354,
+   "delay_s": 1875.0,
+   "changes": 66
+  },
+  {
+   "episode": 17,
+   "scenario": "simple_emergencias",
+   "reward": -321.0376774694719,
+   "steps": 354,
+   "delay_s": 2526.0,
+   "changes": 113
+  },
+  {
+   "episode": 18,
+   "scenario": "emergencias",
+   "reward": -209.68019521147374,
+   "steps": 354,
+   "delay_s": 3511.0,
+   "changes": 112
+  },
+  {
+   "episode": 19,
+   "scenario": "evento",
+   "reward": -489.31200668687563,
+   "steps": 354,
+   "delay_s": 7187.0,
+   "changes": 109
+  },
+  {
+   "episode": 20,
+   "scenario": "complejo",
+   "reward": -365.56279029514565,
+   "steps": 354,
+   "delay_s": 6303.0,
+   "changes": 116
+  },
+  {
+   "episode": 21,
+   "scenario": "avenida",
+   "reward": -394.23888038144116,
+   "steps": 354,
+   "delay_s": 6398.0,
+   "changes": 115
+  },
+  {
+   "episode": 22,
+   "scenario": "cruce_t",
+   "reward": -1555.9230359045102,
+   "steps": 354,
+   "delay_s": 22343.0,
+   "changes": 72
+  },
+  {
+   "episode": 23,
+   "scenario": "simple",
+   "reward": -188.47307580395992,
+   "steps": 354,
+   "delay_s": 2879.0,
+   "changes": 116
+  },
+  {
+   "episode": 24,
+   "scenario": "simple_hora_punta",
+   "reward": -341.0739139702645,
+   "steps": 354,
+   "delay_s": 6064.0,
+   "changes": 112
+  },
+  {
+   "episode": 25,
+   "scenario": "simple_noche",
+   "reward": -73.54602074842246,
+   "steps": 354,
+   "delay_s": 609.0,
+   "changes": 99
+  },
+  {
+   "episode": 26,
+   "scenario": "hora_punta",
+   "reward": -3286.6880856905323,
+   "steps": 354,
+   "delay_s": 48554.0,
+   "changes": 94
+  },
+  {
+   "episode": 27,
+   "scenario": "noche",
+   "reward": -83.35057769555192,
+   "steps": 354,
+   "delay_s": 1099.0,
+   "changes": 66
+  },
+  {
+   "episode": 28,
+   "scenario": "simple_emergencias",
+   "reward": -292.5481567546212,
+   "steps": 354,
+   "delay_s": 2602.0,
+   "changes": 111
+  },
+  {
+   "episode": 29,
+   "scenario": "emergencias",
+   "reward": -237.6671495333571,
+   "steps": 354,
+   "delay_s": 4005.0,
+   "changes": 109
+  },
+  {
+   "episode": 30,
+   "scenario": "evento",
+   "reward": -439.2636407815569,
+   "steps": 354,
+   "delay_s": 7046.0,
+   "changes": 116
+  },
+  {
+   "episode": 31,
+   "scenario": "complejo",
+   "reward": -376.8042394975276,
+   "steps": 354,
+   "delay_s": 6291.0,
+   "changes": 117
+  },
+  {
+   "episode": 32,
+   "scenario": "avenida",
+   "reward": -343.9505386353339,
+   "steps": 354,
+   "delay_s": 6405.0,
+   "changes": 105
+  },
+  {
+   "episode": 33,
+   "scenario": "cruce_t",
+   "reward": -195.93615719508784,
+   "steps": 354,
+   "delay_s": 2761.0,
+   "changes": 115
+  },
+  {
+   "episode": 34,
+   "scenario": "simple",
+   "reward": -294.4688384452621,
+   "steps": 354,
+   "delay_s": 4622.0,
+   "changes": 112
+  },
+  {
+   "episode": 35,
+   "scenario": "simple_hora_punta",
+   "reward": -640.873969987354,
+   "steps": 354,
+   "delay_s": 10220.0,
+   "changes": 114
+  },
+  {
+   "episode": 36,
+   "scenario": "simple_noche",
+   "reward": -76.06732983225254,
+   "steps": 354,
+   "delay_s": 1004.0,
+   "changes": 69
+  },
+  {
+   "episode": 37,
+   "scenario": "hora_punta",
+   "reward": -1481.1946754662745,
+   "steps": 354,
+   "delay_s": 22764.0,
+   "changes": 99
+  },
+  {
+   "episode": 38,
+   "scenario": "noche",
+   "reward": -106.63833671611776,
+   "steps": 354,
+   "delay_s": 1492.0,
+   "changes": 78
+  },
+  {
+   "episode": 39,
+   "scenario": "simple_emergencias",
+   "reward": -240.67973273356645,
+   "steps": 354,
+   "delay_s": 2065.0,
+   "changes": 96
+  },
+  {
+   "episode": 40,
+   "scenario": "emergencias",
+   "reward": -150.0854534704024,
+   "steps": 354,
+   "delay_s": 2375.0,
+   "changes": 94
+  },
+  {
+   "episode": 41,
+   "scenario": "evento",
+   "reward": -650.3621370666259,
+   "steps": 354,
+   "delay_s": 10813.0,
+   "changes": 117
+  },
+  {
+   "episode": 42,
+   "scenario": "complejo",
+   "reward": -404.15808142978534,
+   "steps": 354,
+   "delay_s": 6797.0,
+   "changes": 115
+  },
+  {
+   "episode": 43,
+   "scenario": "avenida",
+   "reward": -181.90830671395668,
+   "steps": 354,
+   "delay_s": 3473.0,
+   "changes": 82
+  },
+  {
+   "episode": 44,
+   "scenario": "cruce_t",
+   "reward": -226.14261677495847,
+   "steps": 354,
+   "delay_s": 3364.0,
+   "changes": 118
+  },
+  {
+   "episode": 45,
+   "scenario": "simple",
+   "reward": -199.9917970265392,
+   "steps": 354,
+   "delay_s": 3242.0,
+   "changes": 106
+  },
+  {
+   "episode": 46,
+   "scenario": "simple_hora_punta",
+   "reward": -303.2222468322695,
+   "steps": 354,
+   "delay_s": 5088.0,
+   "changes": 116
+  },
+  {
+   "episode": 47,
+   "scenario": "simple_noche",
+   "reward": -78.55727644957096,
+   "steps": 354,
+   "delay_s": 1047.0,
+   "changes": 64
+  },
+  {
+   "episode": 48,
+   "scenario": "hora_punta",
+   "reward": -2686.56723703273,
+   "steps": 354,
+   "delay_s": 39924.0,
+   "changes": 95
+  },
+  {
+   "episode": 49,
+   "scenario": "noche",
+   "reward": -84.0709534283319,
+   "steps": 354,
+   "delay_s": 1136.0,
+   "changes": 62
+  },
+  {
+   "episode": 50,
+   "scenario": "simple_emergencias",
+   "reward": -327.8494603699025,
+   "steps": 354,
+   "delay_s": 2629.0,
+   "changes": 107
+  },
+  {
+   "episode": 51,
+   "scenario": "emergencias",
+   "reward": -195.91611132712734,
+   "steps": 354,
+   "delay_s": 3288.0,
+   "changes": 106
+  },
+  {
+   "episode": 52,
+   "scenario": "evento",
+   "reward": -578.0692523374224,
+   "steps": 354,
+   "delay_s": 9292.0,
+   "changes": 116
+  },
+  {
+   "episode": 53,
+   "scenario": "complejo",
+   "reward": -760.8485911568318,
+   "steps": 354,
+   "delay_s": 11353.0,
+   "changes": 115
+  },
+  {
+   "episode": 54,
+   "scenario": "avenida",
+   "reward": -235.28564848117878,
+   "steps": 354,
+   "delay_s": 4299.0,
+   "changes": 82
+  },
+  {
+   "episode": 55,
+   "scenario": "cruce_t",
+   "reward": -216.93146331219234,
+   "steps": 354,
+   "delay_s": 3445.0,
+   "changes": 116
+  },
+  {
+   "episode": 56,
+   "scenario": "simple",
+   "reward": -216.58648742715553,
+   "steps": 354,
+   "delay_s": 3012.0,
+   "changes": 104
+  },
+  {
+   "episode": 57,
+   "scenario": "simple_hora_punta",
+   "reward": -444.82225136824326,
+   "steps": 354,
+   "delay_s": 7382.0,
+   "changes": 117
+  },
+  {
+   "episode": 58,
+   "scenario": "simple_noche",
+   "reward": -77.9534585315711,
+   "steps": 354,
+   "delay_s": 1029.0,
+   "changes": 66
+  },
+  {
+   "episode": 59,
+   "scenario": "hora_punta",
+   "reward": -3730.0554128810845,
+   "steps": 354,
+   "delay_s": 55160.0,
+   "changes": 75
+  },
+  {
+   "episode": 60,
+   "scenario": "noche",
+   "reward": -80.80231568793315,
+   "steps": 354,
+   "delay_s": 1093.0,
+   "changes": 74
+  },
+  {
+   "episode": 61,
+   "scenario": "simple_emergencias",
+   "reward": -350.7501150453547,
+   "steps": 354,
+   "delay_s": 2997.0,
+   "changes": 109
+  },
+  {
+   "episode": 62,
+   "scenario": "emergencias",
+   "reward": -204.56686428565132,
+   "steps": 354,
+   "delay_s": 3395.0,
+   "changes": 110
+  },
+  {
+   "episode": 63,
+   "scenario": "evento",
+   "reward": -875.0788041862237,
+   "steps": 354,
+   "delay_s": 13367.0,
+   "changes": 113
+  },
+  {
+   "episode": 64,
+   "scenario": "complejo",
+   "reward": -297.3696034511568,
+   "steps": 354,
+   "delay_s": 5101.0,
+   "changes": 110
+  },
+  {
+   "episode": 65,
+   "scenario": "avenida",
+   "reward": -446.11104954806945,
+   "steps": 354,
+   "delay_s": 7710.0,
+   "changes": 104
+  },
+  {
+   "episode": 66,
+   "scenario": "cruce_t",
+   "reward": -158.24371866914566,
+   "steps": 354,
+   "delay_s": 2197.0,
+   "changes": 117
+  },
+  {
+   "episode": 67,
+   "scenario": "simple",
+   "reward": -232.76537862526916,
+   "steps": 354,
+   "delay_s": 3842.0,
+   "changes": 110
+  },
+  {
+   "episode": 68,
+   "scenario": "simple_hora_punta",
+   "reward": -416.8739452434087,
+   "steps": 354,
+   "delay_s": 7470.0,
+   "changes": 115
+  },
+  {
+   "episode": 69,
+   "scenario": "simple_noche",
+   "reward": -62.30838654550607,
+   "steps": 354,
+   "delay_s": 823.0,
+   "changes": 66
+  },
+  {
+   "episode": 70,
+   "scenario": "hora_punta",
+   "reward": -565.5619620330483,
+   "steps": 354,
+   "delay_s": 9419.0,
+   "changes": 107
+  },
+  {
+   "episode": 71,
+   "scenario": "noche",
+   "reward": -97.49499502080799,
+   "steps": 354,
+   "delay_s": 1296.0,
+   "changes": 77
+  },
+  {
+   "episode": 72,
+   "scenario": "simple_emergencias",
+   "reward": -261.38252524717825,
+   "steps": 354,
+   "delay_s": 2401.0,
+   "changes": 102
+  },
+  {
+   "episode": 73,
+   "scenario": "emergencias",
+   "reward": -164.95335032150138,
+   "steps": 354,
+   "delay_s": 2591.0,
+   "changes": 98
+  },
+  {
+   "episode": 74,
+   "scenario": "evento",
+   "reward": -807.8907277024291,
+   "steps": 354,
+   "delay_s": 12360.0,
+   "changes": 112
+  },
+  {
+   "episode": 75,
+   "scenario": "complejo",
+   "reward": -393.19222137050605,
+   "steps": 354,
+   "delay_s": 6482.0,
+   "changes": 114
+  },
+  {
+   "episode": 76,
+   "scenario": "avenida",
+   "reward": -431.5001287346514,
+   "steps": 354,
+   "delay_s": 7383.0,
+   "changes": 100
+  },
+  {
+   "episode": 77,
+   "scenario": "cruce_t",
+   "reward": -155.26440642804653,
+   "steps": 354,
+   "delay_s": 2498.0,
+   "changes": 116
+  },
+  {
+   "episode": 78,
+   "scenario": "simple",
+   "reward": -333.2599728937392,
+   "steps": 354,
+   "delay_s": 5281.0,
+   "changes": 110
+  },
+  {
+   "episode": 79,
+   "scenario": "simple_hora_punta",
+   "reward": -293.64654139714276,
+   "steps": 354,
+   "delay_s": 5199.0,
+   "changes": 115
+  },
+  {
+   "episode": 80,
+   "scenario": "simple_noche",
+   "reward": -63.31738536335744,
+   "steps": 354,
+   "delay_s": 765.0,
+   "changes": 72
+  },
+  {
+   "episode": 81,
+   "scenario": "hora_punta",
+   "reward": -3571.0975789869044,
+   "steps": 354,
+   "delay_s": 53187.0,
+   "changes": 78
+  },
+  {
+   "episode": 82,
+   "scenario": "noche",
+   "reward": -75.65522273394619,
+   "steps": 354,
+   "delay_s": 992.0,
+   "changes": 66
+  },
+  {
+   "episode": 83,
+   "scenario": "simple_emergencias",
+   "reward": -341.0763440045326,
+   "steps": 354,
+   "delay_s": 2552.0,
+   "changes": 104
+  },
+  {
+   "episode": 84,
+   "scenario": "emergencias",
+   "reward": -147.73941072288747,
+   "steps": 354,
+   "delay_s": 2348.0,
+   "changes": 97
+  },
+  {
+   "episode": 85,
+   "scenario": "evento",
+   "reward": -600.317177537023,
+   "steps": 354,
+   "delay_s": 9959.0,
+   "changes": 112
+  },
+  {
+   "episode": 86,
+   "scenario": "complejo",
+   "reward": -973.6730089756571,
+   "steps": 354,
+   "delay_s": 15091.0,
+   "changes": 110
+  },
+  {
+   "episode": 87,
+   "scenario": "avenida",
+   "reward": -347.03385120547665,
+   "steps": 354,
+   "delay_s": 6279.0,
+   "changes": 100
+  },
+  {
+   "episode": 88,
+   "scenario": "cruce_t",
+   "reward": -437.10953393375416,
+   "steps": 354,
+   "delay_s": 6563.0,
+   "changes": 110
+  },
+  {
+   "episode": 89,
+   "scenario": "simple",
+   "reward": -255.81704373124583,
+   "steps": 354,
+   "delay_s": 4009.0,
+   "changes": 108
+  },
+  {
+   "episode": 90,
+   "scenario": "simple_hora_punta",
+   "reward": -269.5061072567168,
+   "steps": 354,
+   "delay_s": 4624.0,
+   "changes": 114
+  },
+  {
+   "episode": 91,
+   "scenario": "simple_noche",
+   "reward": -55.96111517449458,
+   "steps": 354,
+   "delay_s": 514.0,
+   "changes": 66
+  },
+  {
+   "episode": 92,
+   "scenario": "hora_punta",
+   "reward": -4021.1069193806775,
+   "steps": 354,
+   "delay_s": 59842.0,
+   "changes": 51
+  },
+  {
+   "episode": 93,
+   "scenario": "noche",
+   "reward": -96.47172060238314,
+   "steps": 354,
+   "delay_s": 1361.0,
+   "changes": 72
+  },
+  {
+   "episode": 94,
+   "scenario": "simple_emergencias",
+   "reward": -252.07149031710196,
+   "steps": 354,
+   "delay_s": 2305.0,
+   "changes": 104
+  },
+  {
+   "episode": 95,
+   "scenario": "emergencias",
+   "reward": -145.3060729165439,
+   "steps": 354,
+   "delay_s": 2333.0,
+   "changes": 98
+  },
+  {
+   "episode": 96,
+   "scenario": "evento",
+   "reward": -1533.656089137272,
+   "steps": 354,
+   "delay_s": 22616.0,
+   "changes": 98
+  },
+  {
+   "episode": 97,
+   "scenario": "complejo",
+   "reward": -675.1433409378734,
+   "steps": 354,
+   "delay_s": 10929.0,
+   "changes": 110
+  },
+  {
+   "episode": 98,
+   "scenario": "avenida",
+   "reward": -255.85028531225944,
+   "steps": 354,
+   "delay_s": 4424.0,
+   "changes": 99
+  },
+  {
+   "episode": 99,
+   "scenario": "cruce_t",
+   "reward": -613.5581373362255,
+   "steps": 354,
+   "delay_s": 9236.0,
+   "changes": 104
+  },
+  {
+   "episode": 100,
+   "scenario": "simple",
+   "reward": -207.7497618380489,
+   "steps": 354,
+   "delay_s": 3495.0,
+   "changes": 106
+  },
+  {
+   "episode": 101,
+   "scenario": "simple_hora_punta",
+   "reward": -241.02362835171436,
+   "steps": 354,
+   "delay_s": 4374.0,
+   "changes": 113
+  },
+  {
+   "episode": 102,
+   "scenario": "simple_noche",
+   "reward": -58.73651220016406,
+   "steps": 354,
+   "delay_s": 756.0,
+   "changes": 54
+  },
+  {
+   "episode": 103,
+   "scenario": "hora_punta",
+   "reward": -506.30749468858517,
+   "steps": 354,
+   "delay_s": 8538.0,
+   "changes": 102
+  },
+  {
+   "episode": 104,
+   "scenario": "noche",
+   "reward": -100.60907745065047,
+   "steps": 354,
+   "delay_s": 1384.0,
+   "changes": 84
+  },
+  {
+   "episode": 105,
+   "scenario": "simple_emergencias",
+   "reward": -185.55983764941197,
+   "steps": 354,
+   "delay_s": 2115.0,
+   "changes": 90
+  },
+  {
+   "episode": 106,
+   "scenario": "emergencias",
+   "reward": -146.6507948993673,
+   "steps": 354,
+   "delay_s": 2412.0,
+   "changes": 98
+  },
+  {
+   "episode": 107,
+   "scenario": "evento",
+   "reward": -1158.8232973400698,
+   "steps": 354,
+   "delay_s": 18391.0,
+   "changes": 102
+  },
+  {
+   "episode": 108,
+   "scenario": "complejo",
+   "reward": -274.7325002425499,
+   "steps": 354,
+   "delay_s": 4620.0,
+   "changes": 105
+  },
+  {
+   "episode": 109,
+   "scenario": "avenida",
+   "reward": -323.97658134961773,
+   "steps": 354,
+   "delay_s": 5650.0,
+   "changes": 98
+  },
+  {
+   "episode": 110,
+   "scenario": "cruce_t",
+   "reward": -225.33315614121875,
+   "steps": 354,
+   "delay_s": 3307.0,
+   "changes": 117
+  },
+  {
+   "episode": 111,
+   "scenario": "simple",
+   "reward": -188.12617444538841,
+   "steps": 354,
+   "delay_s": 2828.0,
+   "changes": 105
+  },
+  {
+   "episode": 112,
+   "scenario": "simple_hora_punta",
+   "reward": -640.8391796699699,
+   "steps": 354,
+   "delay_s": 10758.0,
+   "changes": 108
+  },
+  {
+   "episode": 113,
+   "scenario": "simple_noche",
+   "reward": -72.72706822405992,
+   "steps": 354,
+   "delay_s": 846.0,
+   "changes": 83
+  },
+  {
+   "episode": 114,
+   "scenario": "hora_punta",
+   "reward": -891.1445792160126,
+   "steps": 354,
+   "delay_s": 14349.0,
+   "changes": 87
+  },
+  {
+   "episode": 115,
+   "scenario": "noche",
+   "reward": -96.76398191877459,
+   "steps": 354,
+   "delay_s": 1333.0,
+   "changes": 78
+  },
+  {
+   "episode": 116,
+   "scenario": "simple_emergencias",
+   "reward": -343.9250671006808,
+   "steps": 354,
+   "delay_s": 2781.0,
+   "changes": 109
+  },
+  {
+   "episode": 117,
+   "scenario": "emergencias",
+   "reward": -249.02324514899107,
+   "steps": 354,
+   "delay_s": 4329.0,
+   "changes": 106
+  },
+  {
+   "episode": 118,
+   "scenario": "evento",
+   "reward": -912.8977709332064,
+   "steps": 354,
+   "delay_s": 14710.0,
+   "changes": 103
+  },
+  {
+   "episode": 119,
+   "scenario": "complejo",
+   "reward": -271.5448690404939,
+   "steps": 354,
+   "delay_s": 4624.0,
+   "changes": 111
+  },
+  {
+   "episode": 120,
+   "scenario": "avenida",
+   "reward": -187.01310716456607,
+   "steps": 354,
+   "delay_s": 3626.0,
+   "changes": 93
+  },
+  {
+   "episode": 121,
+   "scenario": "cruce_t",
+   "reward": -203.1303635859221,
+   "steps": 354,
+   "delay_s": 3298.0,
+   "changes": 116
+  },
+  {
+   "episode": 122,
+   "scenario": "simple",
+   "reward": -302.0398607159108,
+   "steps": 354,
+   "delay_s": 4826.0,
+   "changes": 112
+  },
+  {
+   "episode": 123,
+   "scenario": "simple_hora_punta",
+   "reward": -415.1009108957992,
+   "steps": 354,
+   "delay_s": 7302.0,
+   "changes": 117
+  },
+  {
+   "episode": 124,
+   "scenario": "simple_noche",
+   "reward": -72.1400660082659,
+   "steps": 354,
+   "delay_s": 697.0,
+   "changes": 68
+  },
+  {
+   "episode": 125,
+   "scenario": "hora_punta",
+   "reward": -3463.7670423162745,
+   "steps": 354,
+   "delay_s": 51482.0,
+   "changes": 88
+  },
+  {
+   "episode": 126,
+   "scenario": "noche",
+   "reward": -64.2324411937304,
+   "steps": 354,
+   "delay_s": 871.0,
+   "changes": 71
+  },
+  {
+   "episode": 127,
+   "scenario": "simple_emergencias",
+   "reward": -218.8956306141235,
+   "steps": 354,
+   "delay_s": 2116.0,
+   "changes": 98
+  },
+  {
+   "episode": 128,
+   "scenario": "emergencias",
+   "reward": -250.17361886713852,
+   "steps": 354,
+   "delay_s": 4295.0,
+   "changes": 107
+  },
+  {
+   "episode": 129,
+   "scenario": "evento",
+   "reward": -683.8143600888379,
+   "steps": 354,
+   "delay_s": 11174.0,
+   "changes": 112
+  },
+  {
+   "episode": 130,
+   "scenario": "complejo",
+   "reward": -401.04498231545693,
+   "steps": 354,
+   "delay_s": 6489.0,
+   "changes": 112
+  },
+  {
+   "episode": 131,
+   "scenario": "avenida",
+   "reward": -298.73851776455433,
+   "steps": 354,
+   "delay_s": 5342.0,
+   "changes": 96
+  },
+  {
+   "episode": 132,
+   "scenario": "cruce_t",
+   "reward": -265.07023929808554,
+   "steps": 354,
+   "delay_s": 3613.0,
+   "changes": 117
+  },
+  {
+   "episode": 133,
+   "scenario": "simple",
+   "reward": -283.2025525879543,
+   "steps": 354,
+   "delay_s": 4524.0,
+   "changes": 104
+  },
+  {
+   "episode": 134,
+   "scenario": "simple_hora_punta",
+   "reward": -422.2395180284342,
+   "steps": 354,
+   "delay_s": 7553.0,
+   "changes": 113
+  },
+  {
+   "episode": 135,
+   "scenario": "simple_noche",
+   "reward": -43.217569797599225,
+   "steps": 354,
+   "delay_s": 506.0,
+   "changes": 58
+  },
+  {
+   "episode": 136,
+   "scenario": "hora_punta",
+   "reward": -3153.2984328723373,
+   "steps": 354,
+   "delay_s": 46994.0,
+   "changes": 100
+  },
+  {
+   "episode": 137,
+   "scenario": "noche",
+   "reward": -58.22663889464951,
+   "steps": 354,
+   "delay_s": 727.0,
+   "changes": 64
+  },
+  {
+   "episode": 138,
+   "scenario": "simple_emergencias",
+   "reward": -348.996395356734,
+   "steps": 354,
+   "delay_s": 3292.0,
+   "changes": 107
+  },
+  {
+   "episode": 139,
+   "scenario": "emergencias",
+   "reward": -232.22524550848834,
+   "steps": 354,
+   "delay_s": 3855.0,
+   "changes": 105
+  },
+  {
+   "episode": 140,
+   "scenario": "evento",
+   "reward": -529.5748502756442,
+   "steps": 354,
+   "delay_s": 8662.0,
+   "changes": 116
+  },
+  {
+   "episode": 141,
+   "scenario": "complejo",
+   "reward": -303.03869779725073,
+   "steps": 354,
+   "delay_s": 4856.0,
+   "changes": 108
+  },
+  {
+   "episode": 142,
+   "scenario": "avenida",
+   "reward": -243.23192427845976,
+   "steps": 354,
+   "delay_s": 4309.0,
+   "changes": 96
+  },
+  {
+   "episode": 143,
+   "scenario": "cruce_t",
+   "reward": -255.05320254506034,
+   "steps": 354,
+   "delay_s": 3799.0,
+   "changes": 118
+  },
+  {
+   "episode": 144,
+   "scenario": "simple",
+   "reward": -243.63531610662375,
+   "steps": 354,
+   "delay_s": 4070.0,
+   "changes": 109
+  },
+  {
+   "episode": 145,
+   "scenario": "simple_hora_punta",
+   "reward": -406.85173654300365,
+   "steps": 354,
+   "delay_s": 6862.0,
+   "changes": 115
+  },
+  {
+   "episode": 146,
+   "scenario": "simple_noche",
+   "reward": -58.27234890305185,
+   "steps": 354,
+   "delay_s": 719.0,
+   "changes": 66
+  },
+  {
+   "episode": 147,
+   "scenario": "hora_punta",
+   "reward": -562.8911223870746,
+   "steps": 354,
+   "delay_s": 9375.0,
+   "changes": 93
+  },
+  {
+   "episode": 148,
+   "scenario": "noche",
+   "reward": -73.82531301009887,
+   "steps": 354,
+   "delay_s": 1029.0,
+   "changes": 77
+  },
+  {
+   "episode": 149,
+   "scenario": "simple_emergencias",
+   "reward": -312.32432770016,
+   "steps": 354,
+   "delay_s": 2877.0,
+   "changes": 108
+  },
+  {
+   "episode": 150,
+   "scenario": "emergencias",
+   "reward": -205.14710142554122,
+   "steps": 354,
+   "delay_s": 3433.0,
+   "changes": 106
+  },
+  {
+   "episode": 151,
+   "scenario": "evento",
+   "reward": -390.37998384235755,
+   "steps": 354,
+   "delay_s": 6207.0,
+   "changes": 115
+  },
+  {
+   "episode": 152,
+   "scenario": "complejo",
+   "reward": -388.7666460130614,
+   "steps": 354,
+   "delay_s": 6504.0,
+   "changes": 111
+  },
+  {
+   "episode": 153,
+   "scenario": "avenida",
+   "reward": -336.2159596018404,
+   "steps": 354,
+   "delay_s": 5822.0,
+   "changes": 92
+  },
+  {
+   "episode": 154,
+   "scenario": "cruce_t",
+   "reward": -421.0780974346451,
+   "steps": 354,
+   "delay_s": 6191.0,
+   "changes": 115
+  },
+  {
+   "episode": 155,
+   "scenario": "simple",
+   "reward": -185.45302825397454,
+   "steps": 354,
+   "delay_s": 2818.0,
+   "changes": 101
+  },
+  {
+   "episode": 156,
+   "scenario": "simple_hora_punta",
+   "reward": -494.4740679531525,
+   "steps": 354,
+   "delay_s": 8784.0,
+   "changes": 112
+  },
+  {
+   "episode": 157,
+   "scenario": "simple_noche",
+   "reward": -63.77785147948214,
+   "steps": 354,
+   "delay_s": 828.0,
+   "changes": 68
+  },
+  {
+   "episode": 158,
+   "scenario": "hora_punta",
+   "reward": -2054.8381160210856,
+   "steps": 354,
+   "delay_s": 30959.0,
+   "changes": 80
+  },
+  {
+   "episode": 159,
+   "scenario": "noche",
+   "reward": -109.6438697470963,
+   "steps": 354,
+   "delay_s": 1536.0,
+   "changes": 82
+  },
+  {
+   "episode": 160,
+   "scenario": "simple_emergencias",
+   "reward": -347.64058142495355,
+   "steps": 354,
+   "delay_s": 3119.0,
+   "changes": 109
+  },
+  {
+   "episode": 161,
+   "scenario": "emergencias",
+   "reward": -160.04419239461606,
+   "steps": 354,
+   "delay_s": 2596.0,
+   "changes": 96
+  },
+  {
+   "episode": 162,
+   "scenario": "evento",
+   "reward": -452.82270276802916,
+   "steps": 354,
+   "delay_s": 7266.0,
+   "changes": 117
+  },
+  {
+   "episode": 163,
+   "scenario": "complejo",
+   "reward": -1460.2181108964448,
+   "steps": 354,
+   "delay_s": 22252.0,
+   "changes": 104
+  },
+  {
+   "episode": 164,
+   "scenario": "avenida",
+   "reward": -413.0155324850987,
+   "steps": 354,
+   "delay_s": 7236.0,
+   "changes": 96
+  },
+  {
+   "episode": 165,
+   "scenario": "cruce_t",
+   "reward": -177.9226416908013,
+   "steps": 354,
+   "delay_s": 2631.0,
+   "changes": 118
+  },
+  {
+   "episode": 166,
+   "scenario": "simple",
+   "reward": -167.4124152002649,
+   "steps": 354,
+   "delay_s": 2722.0,
+   "changes": 105
+  },
+  {
+   "episode": 167,
+   "scenario": "simple_hora_punta",
+   "reward": -451.6438433289615,
+   "steps": 354,
+   "delay_s": 7773.0,
+   "changes": 116
+  },
+  {
+   "episode": 168,
+   "scenario": "simple_noche",
+   "reward": -65.7465547507976,
+   "steps": 354,
+   "delay_s": 621.0,
+   "changes": 68
+  },
+  {
+   "episode": 169,
+   "scenario": "hora_punta",
+   "reward": -2959.348166682969,
+   "steps": 354,
+   "delay_s": 44153.0,
+   "changes": 112
+  },
+  {
+   "episode": 170,
+   "scenario": "noche",
+   "reward": -98.97129412126542,
+   "steps": 354,
+   "delay_s": 1364.0,
+   "changes": 82
+  },
+  {
+   "episode": 171,
+   "scenario": "simple_emergencias",
+   "reward": -271.50591081575334,
+   "steps": 354,
+   "delay_s": 2130.0,
+   "changes": 100
+  },
+  {
+   "episode": 172,
+   "scenario": "emergencias",
+   "reward": -206.17329160729147,
+   "steps": 354,
+   "delay_s": 3430.0,
+   "changes": 104
+  },
+  {
+   "episode": 173,
+   "scenario": "evento",
+   "reward": -666.1679278596163,
+   "steps": 354,
+   "delay_s": 10981.0,
+   "changes": 113
+  },
+  {
+   "episode": 174,
+   "scenario": "complejo",
+   "reward": -707.1972074718105,
+   "steps": 354,
+   "delay_s": 10483.0,
+   "changes": 113
+  },
+  {
+   "episode": 175,
+   "scenario": "avenida",
+   "reward": -196.16338258823515,
+   "steps": 354,
+   "delay_s": 3766.0,
+   "changes": 95
+  },
+  {
+   "episode": 176,
+   "scenario": "cruce_t",
+   "reward": -541.7278124088198,
+   "steps": 354,
+   "delay_s": 8180.0,
+   "changes": 102
+  },
+  {
+   "episode": 177,
+   "scenario": "simple",
+   "reward": -187.77048213415503,
+   "steps": 354,
+   "delay_s": 3201.0,
+   "changes": 111
+  },
+  {
+   "episode": 178,
+   "scenario": "simple_hora_punta",
+   "reward": -340.31758333238065,
+   "steps": 354,
+   "delay_s": 5572.0,
+   "changes": 117
+  },
+  {
+   "episode": 179,
+   "scenario": "simple_noche",
+   "reward": -73.06485909630645,
+   "steps": 354,
+   "delay_s": 964.0,
+   "changes": 82
+  },
+  {
+   "episode": 180,
+   "scenario": "hora_punta",
+   "reward": -2742.6660800399522,
+   "steps": 354,
+   "delay_s": 40900.0,
+   "changes": 107
+  },
+  {
+   "episode": 181,
+   "scenario": "noche",
+   "reward": -68.42035737551201,
+   "steps": 354,
+   "delay_s": 879.0,
+   "changes": 78
+  },
+  {
+   "episode": 182,
+   "scenario": "simple_emergencias",
+   "reward": -260.8176968367143,
+   "steps": 354,
+   "delay_s": 2715.0,
+   "changes": 107
+  },
+  {
+   "episode": 183,
+   "scenario": "emergencias",
+   "reward": -232.97880003398356,
+   "steps": 354,
+   "delay_s": 4060.0,
+   "changes": 105
+  },
+  {
+   "episode": 184,
+   "scenario": "evento",
+   "reward": -1711.0908274288001,
+   "steps": 354,
+   "delay_s": 26190.0,
+   "changes": 76
+  },
+  {
+   "episode": 185,
+   "scenario": "complejo",
+   "reward": -706.6299052436744,
+   "steps": 354,
+   "delay_s": 11625.0,
+   "changes": 111
+  },
+  {
+   "episode": 186,
+   "scenario": "avenida",
+   "reward": -176.96195525555044,
+   "steps": 354,
+   "delay_s": 3390.0,
+   "changes": 86
+  },
+  {
+   "episode": 187,
+   "scenario": "cruce_t",
+   "reward": -185.49872357238002,
+   "steps": 354,
+   "delay_s": 2994.0,
+   "changes": 116
+  },
+  {
+   "episode": 188,
+   "scenario": "simple",
+   "reward": -186.01295964823473,
+   "steps": 354,
+   "delay_s": 3089.0,
+   "changes": 102
+  },
+  {
+   "episode": 189,
+   "scenario": "simple_hora_punta",
+   "reward": -364.2780189086316,
+   "steps": 354,
+   "delay_s": 6522.0,
+   "changes": 113
+  },
+  {
+   "episode": 190,
+   "scenario": "simple_noche",
+   "reward": -55.977858343472825,
+   "steps": 354,
+   "delay_s": 729.0,
+   "changes": 71
+  },
+  {
+   "episode": 191,
+   "scenario": "hora_punta",
+   "reward": -620.3907129858596,
+   "steps": 354,
+   "delay_s": 10288.0,
+   "changes": 95
+  },
+  {
+   "episode": 192,
+   "scenario": "noche",
+   "reward": -69.32913333495691,
+   "steps": 354,
+   "delay_s": 847.0,
+   "changes": 75
+  },
+  {
+   "episode": 193,
+   "scenario": "simple_emergencias",
+   "reward": -273.26633833995373,
+   "steps": 354,
+   "delay_s": 2432.0,
+   "changes": 110
+  },
+  {
+   "episode": 194,
+   "scenario": "emergencias",
+   "reward": -185.5083326168731,
+   "steps": 354,
+   "delay_s": 3216.0,
+   "changes": 99
+  },
+  {
+   "episode": 195,
+   "scenario": "evento",
+   "reward": -543.9482949121885,
+   "steps": 354,
+   "delay_s": 9161.0,
+   "changes": 113
+  },
+  {
+   "episode": 196,
+   "scenario": "complejo",
+   "reward": -435.2669147248046,
+   "steps": 354,
+   "delay_s": 7641.0,
+   "changes": 110
+  },
+  {
+   "episode": 197,
+   "scenario": "avenida",
+   "reward": -387.9126340302706,
+   "steps": 354,
+   "delay_s": 6558.0,
+   "changes": 99
+  },
+  {
+   "episode": 198,
+   "scenario": "cruce_t",
+   "reward": -239.74325155150214,
+   "steps": 354,
+   "delay_s": 3771.0,
+   "changes": 116
+  },
+  {
+   "episode": 199,
+   "scenario": "simple",
+   "reward": -186.55740717519302,
+   "steps": 354,
+   "delay_s": 2814.0,
+   "changes": 101
+  },
+  {
+   "episode": 200,
+   "scenario": "simple_hora_punta",
+   "reward": -341.26500569141103,
+   "steps": 354,
+   "delay_s": 5670.0,
+   "changes": 117
+  },
+  {
+   "episode": 201,
+   "scenario": "simple_noche",
+   "reward": -66.58549754209693,
+   "steps": 354,
+   "delay_s": 864.0,
+   "changes": 74
+  },
+  {
+   "episode": 202,
+   "scenario": "hora_punta",
+   "reward": -2934.8937629765437,
+   "steps": 354,
+   "delay_s": 43916.0,
+   "changes": 115
+  },
+  {
+   "episode": 203,
+   "scenario": "noche",
+   "reward": -102.97273702257799,
+   "steps": 354,
+   "delay_s": 1428.0,
+   "changes": 90
+  },
+  {
+   "episode": 204,
+   "scenario": "simple_emergencias",
+   "reward": -214.91727916231167,
+   "steps": 354,
+   "delay_s": 2433.0,
+   "changes": 101
+  },
+  {
+   "episode": 205,
+   "scenario": "emergencias",
+   "reward": -166.02459016124098,
+   "steps": 354,
+   "delay_s": 2651.0,
+   "changes": 97
+  },
+  {
+   "episode": 206,
+   "scenario": "evento",
+   "reward": -916.1486761116544,
+   "steps": 354,
+   "delay_s": 14895.0,
+   "changes": 104
+  },
+  {
+   "episode": 207,
+   "scenario": "complejo",
+   "reward": -355.22341541301387,
+   "steps": 354,
+   "delay_s": 5797.0,
+   "changes": 113
+  },
+  {
+   "episode": 208,
+   "scenario": "avenida",
+   "reward": -191.8516744859437,
+   "steps": 354,
+   "delay_s": 3369.0,
+   "changes": 94
+  },
+  {
+   "episode": 209,
+   "scenario": "cruce_t",
+   "reward": -300.2969943548314,
+   "steps": 354,
+   "delay_s": 4099.0,
+   "changes": 117
+  },
+  {
+   "episode": 210,
+   "scenario": "simple",
+   "reward": -201.24111977900426,
+   "steps": 354,
+   "delay_s": 3417.0,
+   "changes": 107
+  },
+  {
+   "episode": 211,
+   "scenario": "simple_hora_punta",
+   "reward": -555.2221802426834,
+   "steps": 354,
+   "delay_s": 9436.0,
+   "changes": 110
+  },
+  {
+   "episode": 212,
+   "scenario": "simple_noche",
+   "reward": -46.75083083039794,
+   "steps": 354,
+   "delay_s": 529.0,
+   "changes": 64
+  },
+  {
+   "episode": 213,
+   "scenario": "hora_punta",
+   "reward": -2763.0507476140356,
+   "steps": 354,
+   "delay_s": 41303.0,
+   "changes": 115
+  },
+  {
+   "episode": 214,
+   "scenario": "noche",
+   "reward": -81.03857391695219,
+   "steps": 354,
+   "delay_s": 1105.0,
+   "changes": 84
+  },
+  {
+   "episode": 215,
+   "scenario": "simple_emergencias",
+   "reward": -397.48119070786754,
+   "steps": 354,
+   "delay_s": 3139.0,
+   "changes": 107
+  },
+  {
+   "episode": 216,
+   "scenario": "emergencias",
+   "reward": -231.91398920484303,
+   "steps": 354,
+   "delay_s": 3982.0,
+   "changes": 103
+  },
+  {
+   "episode": 217,
+   "scenario": "evento",
+   "reward": -532.5225587517319,
+   "steps": 354,
+   "delay_s": 8817.0,
+   "changes": 116
+  },
+  {
+   "episode": 218,
+   "scenario": "complejo",
+   "reward": -404.6410504469406,
+   "steps": 354,
+   "delay_s": 7043.0,
+   "changes": 114
+  },
+  {
+   "episode": 219,
+   "scenario": "avenida",
+   "reward": -360.1569873020587,
+   "steps": 354,
+   "delay_s": 6408.0,
+   "changes": 100
+  },
+  {
+   "episode": 220,
+   "scenario": "cruce_t",
+   "reward": -201.37262412372957,
+   "steps": 354,
+   "delay_s": 2977.0,
+   "changes": 118
+  },
+  {
+   "episode": 221,
+   "scenario": "simple",
+   "reward": -250.43746345905308,
+   "steps": 354,
+   "delay_s": 4075.0,
+   "changes": 108
+  },
+  {
+   "episode": 222,
+   "scenario": "simple_hora_punta",
+   "reward": -467.5561432120286,
+   "steps": 354,
+   "delay_s": 8286.0,
+   "changes": 115
+  },
+  {
+   "episode": 223,
+   "scenario": "simple_noche",
+   "reward": -43.039665093062716,
+   "steps": 354,
+   "delay_s": 530.0,
+   "changes": 59
+  },
+  {
+   "episode": 224,
+   "scenario": "hora_punta",
+   "reward": -2135.902395855311,
+   "steps": 354,
+   "delay_s": 32173.0,
+   "changes": 87
+  },
+  {
+   "episode": 225,
+   "scenario": "noche",
+   "reward": -72.5678465546735,
+   "steps": 354,
+   "delay_s": 971.0,
+   "changes": 68
+  },
+  {
+   "episode": 226,
+   "scenario": "simple_emergencias",
+   "reward": -218.4288039987128,
+   "steps": 354,
+   "delay_s": 1909.0,
+   "changes": 101
+  },
+  {
+   "episode": 227,
+   "scenario": "emergencias",
+   "reward": -252.34551134332958,
+   "steps": 354,
+   "delay_s": 4368.0,
+   "changes": 110
+  },
+  {
+   "episode": 228,
+   "scenario": "evento",
+   "reward": -1080.0730828501303,
+   "steps": 354,
+   "delay_s": 17045.0,
+   "changes": 100
+  },
+  {
+   "episode": 229,
+   "scenario": "complejo",
+   "reward": -344.3299787569068,
+   "steps": 354,
+   "delay_s": 5722.0,
+   "changes": 112
+  },
+  {
+   "episode": 230,
+   "scenario": "avenida",
+   "reward": -383.2372303171243,
+   "steps": 354,
+   "delay_s": 6729.0,
+   "changes": 94
+  },
+  {
+   "episode": 231,
+   "scenario": "cruce_t",
+   "reward": -128.69102253428886,
+   "steps": 354,
+   "delay_s": 2081.0,
+   "changes": 116
+  },
+  {
+   "episode": 232,
+   "scenario": "simple",
+   "reward": -201.40180648903737,
+   "steps": 354,
+   "delay_s": 2973.0,
+   "changes": 105
+  },
+  {
+   "episode": 233,
+   "scenario": "simple_hora_punta",
+   "reward": -451.31892377203263,
+   "steps": 354,
+   "delay_s": 7809.0,
+   "changes": 115
+  },
+  {
+   "episode": 234,
+   "scenario": "simple_noche",
+   "reward": -85.01613375433438,
+   "steps": 354,
+   "delay_s": 891.0,
+   "changes": 74
+  },
+  {
+   "episode": 235,
+   "scenario": "hora_punta",
+   "reward": -2895.165895984072,
+   "steps": 354,
+   "delay_s": 43181.0,
+   "changes": 115
+  },
+  {
+   "episode": 236,
+   "scenario": "noche",
+   "reward": -61.979494619886104,
+   "steps": 354,
+   "delay_s": 730.0,
+   "changes": 80
+  },
+  {
+   "episode": 237,
+   "scenario": "simple_emergencias",
+   "reward": -203.5893871582344,
+   "steps": 354,
+   "delay_s": 1898.0,
+   "changes": 97
+  },
+  {
+   "episode": 238,
+   "scenario": "emergencias",
+   "reward": -167.74934643569992,
+   "steps": 354,
+   "delay_s": 2730.0,
+   "changes": 99
+  },
+  {
+   "episode": 239,
+   "scenario": "evento",
+   "reward": -526.9831959016198,
+   "steps": 354,
+   "delay_s": 8225.0,
+   "changes": 117
+  },
+  {
+   "episode": 240,
+   "scenario": "complejo",
+   "reward": -472.1112694426556,
+   "steps": 354,
+   "delay_s": 7869.0,
+   "changes": 114
+  },
+  {
+   "episode": 241,
+   "scenario": "avenida",
+   "reward": -342.9225747731345,
+   "steps": 354,
+   "delay_s": 6498.0,
+   "changes": 90
+  },
+  {
+   "episode": 242,
+   "scenario": "cruce_t",
+   "reward": -200.49881937923746,
+   "steps": 354,
+   "delay_s": 2992.0,
+   "changes": 118
+  },
+  {
+   "episode": 243,
+   "scenario": "simple",
+   "reward": -207.85066484917903,
+   "steps": 354,
+   "delay_s": 3079.0,
+   "changes": 106
+  },
+  {
+   "episode": 244,
+   "scenario": "simple_hora_punta",
+   "reward": -361.5054040024959,
+   "steps": 354,
+   "delay_s": 5931.0,
+   "changes": 116
+  },
+  {
+   "episode": 245,
+   "scenario": "simple_noche",
+   "reward": -90.26697348589768,
+   "steps": 354,
+   "delay_s": 937.0,
+   "changes": 79
+  },
+  {
+   "episode": 246,
+   "scenario": "hora_punta",
+   "reward": -569.5976782310224,
+   "steps": 354,
+   "delay_s": 9537.0,
+   "changes": 92
+  },
+  {
+   "episode": 247,
+   "scenario": "noche",
+   "reward": -96.3276350937555,
+   "steps": 354,
+   "delay_s": 1342.0,
+   "changes": 86
+  },
+  {
+   "episode": 248,
+   "scenario": "simple_emergencias",
+   "reward": -299.7123995643032,
+   "steps": 354,
+   "delay_s": 2861.0,
+   "changes": 104
+  },
+  {
+   "episode": 249,
+   "scenario": "emergencias",
+   "reward": -230.1698340062835,
+   "steps": 354,
+   "delay_s": 4019.0,
+   "changes": 107
+  },
+  {
+   "episode": 250,
+   "scenario": "evento",
+   "reward": -843.5730699769261,
+   "steps": 354,
+   "delay_s": 13787.0,
+   "changes": 106
+  },
+  {
+   "episode": 251,
+   "scenario": "complejo",
+   "reward": -358.2136006960519,
+   "steps": 354,
+   "delay_s": 5839.0,
+   "changes": 109
+  },
+  {
+   "episode": 252,
+   "scenario": "avenida",
+   "reward": -302.5216253375978,
+   "steps": 354,
+   "delay_s": 5153.0,
+   "changes": 90
+  },
+  {
+   "episode": 253,
+   "scenario": "cruce_t",
+   "reward": -208.719342056996,
+   "steps": 354,
+   "delay_s": 3095.0,
+   "changes": 118
+  },
+  {
+   "episode": 254,
+   "scenario": "simple",
+   "reward": -169.44532994734215,
+   "steps": 354,
+   "delay_s": 2788.0,
+   "changes": 104
+  },
+  {
+   "episode": 255,
+   "scenario": "simple_hora_punta",
+   "reward": -378.87151047165696,
+   "steps": 354,
+   "delay_s": 6768.0,
+   "changes": 112
+  },
+  {
+   "episode": 256,
+   "scenario": "simple_noche",
+   "reward": -66.20291935795449,
+   "steps": 354,
+   "delay_s": 806.0,
+   "changes": 72
+  },
+  {
+   "episode": 257,
+   "scenario": "hora_punta",
+   "reward": -2839.086219807049,
+   "steps": 354,
+   "delay_s": 42377.0,
+   "changes": 113
+  },
+  {
+   "episode": 258,
+   "scenario": "noche",
+   "reward": -88.3882336935459,
+   "steps": 354,
+   "delay_s": 1172.0,
+   "changes": 90
+  },
+  {
+   "episode": 259,
+   "scenario": "simple_emergencias",
+   "reward": -297.26443382749943,
+   "steps": 354,
+   "delay_s": 2614.0,
+   "changes": 106
+  },
+  {
+   "episode": 260,
+   "scenario": "emergencias",
+   "reward": -143.59636060268397,
+   "steps": 354,
+   "delay_s": 2296.0,
+   "changes": 94
+  },
+  {
+   "episode": 261,
+   "scenario": "evento",
+   "reward": -752.6964284956352,
+   "steps": 354,
+   "delay_s": 11727.0,
+   "changes": 113
+  },
+  {
+   "episode": 262,
+   "scenario": "complejo",
+   "reward": -772.155140902173,
+   "steps": 354,
+   "delay_s": 11550.0,
+   "changes": 114
+  },
+  {
+   "episode": 263,
+   "scenario": "avenida",
+   "reward": -254.25807073653448,
+   "steps": 354,
+   "delay_s": 4910.0,
+   "changes": 97
+  },
+  {
+   "episode": 264,
+   "scenario": "cruce_t",
+   "reward": -190.34805614554898,
+   "steps": 354,
+   "delay_s": 3066.0,
+   "changes": 116
+  },
+  {
+   "episode": 265,
+   "scenario": "simple",
+   "reward": -191.10473332978236,
+   "steps": 354,
+   "delay_s": 3255.0,
+   "changes": 109
+  },
+  {
+   "episode": 266,
+   "scenario": "simple_hora_punta",
+   "reward": -476.7303832544826,
+   "steps": 354,
+   "delay_s": 8117.0,
+   "changes": 114
+  },
+  {
+   "episode": 267,
+   "scenario": "simple_noche",
+   "reward": -75.68117152631541,
+   "steps": 354,
+   "delay_s": 772.0,
+   "changes": 70
+  },
+  {
+   "episode": 268,
+   "scenario": "hora_punta",
+   "reward": -2564.5161684136983,
+   "steps": 354,
+   "delay_s": 38456.0,
+   "changes": 103
+  },
+  {
+   "episode": 269,
+   "scenario": "noche",
+   "reward": -79.60402998649364,
+   "steps": 354,
+   "delay_s": 1051.0,
+   "changes": 78
+  },
+  {
+   "episode": 270,
+   "scenario": "simple_emergencias",
+   "reward": -350.7674118519734,
+   "steps": 354,
+   "delay_s": 2817.0,
+   "changes": 109
+  },
+  {
+   "episode": 271,
+   "scenario": "emergencias",
+   "reward": -197.19836027182708,
+   "steps": 354,
+   "delay_s": 3372.0,
+   "changes": 102
+  },
+  {
+   "episode": 272,
+   "scenario": "evento",
+   "reward": -767.2438315436901,
+   "steps": 354,
+   "delay_s": 12048.0,
+   "changes": 111
+  },
+  {
+   "episode": 273,
+   "scenario": "complejo",
+   "reward": -984.1766377117586,
+   "steps": 354,
+   "delay_s": 15505.0,
+   "changes": 110
+  },
+  {
+   "episode": 274,
+   "scenario": "avenida",
+   "reward": -189.15760724732152,
+   "steps": 354,
+   "delay_s": 3405.0,
+   "changes": 92
+  },
+  {
+   "episode": 275,
+   "scenario": "cruce_t",
+   "reward": -183.73888399549446,
+   "steps": 354,
+   "delay_s": 2752.0,
+   "changes": 117
+  },
+  {
+   "episode": 276,
+   "scenario": "simple",
+   "reward": -193.55815479029826,
+   "steps": 354,
+   "delay_s": 3217.0,
+   "changes": 105
+  },
+  {
+   "episode": 277,
+   "scenario": "simple_hora_punta",
+   "reward": -379.4714049284657,
+   "steps": 354,
+   "delay_s": 6202.0,
+   "changes": 117
+  },
+  {
+   "episode": 278,
+   "scenario": "simple_noche",
+   "reward": -60.41030573967395,
+   "steps": 354,
+   "delay_s": 665.0,
+   "changes": 76
+  },
+  {
+   "episode": 279,
+   "scenario": "hora_punta",
+   "reward": -2902.276063274849,
+   "steps": 354,
+   "delay_s": 43428.0,
+   "changes": 114
+  },
+  {
+   "episode": 280,
+   "scenario": "noche",
+   "reward": -69.72023322034558,
+   "steps": 354,
+   "delay_s": 836.0,
+   "changes": 70
+  },
+  {
+   "episode": 281,
+   "scenario": "simple_emergencias",
+   "reward": -223.8412066147144,
+   "steps": 354,
+   "delay_s": 2171.0,
+   "changes": 98
+  },
+  {
+   "episode": 282,
+   "scenario": "emergencias",
+   "reward": -209.4984487222349,
+   "steps": 354,
+   "delay_s": 3550.0,
+   "changes": 101
+  },
+  {
+   "episode": 283,
+   "scenario": "evento",
+   "reward": -741.0296634994958,
+   "steps": 354,
+   "delay_s": 12020.0,
+   "changes": 111
+  },
+  {
+   "episode": 284,
+   "scenario": "complejo",
+   "reward": -1111.649250265138,
+   "steps": 354,
+   "delay_s": 16897.0,
+   "changes": 104
+  },
+  {
+   "episode": 285,
+   "scenario": "avenida",
+   "reward": -214.41453956969724,
+   "steps": 354,
+   "delay_s": 3524.0,
+   "changes": 82
+  },
+  {
+   "episode": 286,
+   "scenario": "cruce_t",
+   "reward": -175.73600166420758,
+   "steps": 354,
+   "delay_s": 2550.0,
+   "changes": 117
+  },
+  {
+   "episode": 287,
+   "scenario": "simple",
+   "reward": -245.7592317477266,
+   "steps": 354,
+   "delay_s": 3992.0,
+   "changes": 105
+  },
+  {
+   "episode": 288,
+   "scenario": "simple_hora_punta",
+   "reward": -390.8777369219804,
+   "steps": 354,
+   "delay_s": 6790.0,
+   "changes": 115
+  },
+  {
+   "episode": 289,
+   "scenario": "simple_noche",
+   "reward": -53.141128449418524,
+   "steps": 354,
+   "delay_s": 601.0,
+   "changes": 75
+  },
+  {
+   "episode": 290,
+   "scenario": "hora_punta",
+   "reward": -2915.177469831787,
+   "steps": 354,
+   "delay_s": 43573.0,
+   "changes": 114
+  },
+  {
+   "episode": 291,
+   "scenario": "noche",
+   "reward": -59.32179093412301,
+   "steps": 354,
+   "delay_s": 704.0,
+   "changes": 81
+  },
+  {
+   "episode": 292,
+   "scenario": "simple_emergencias",
+   "reward": -229.63990829904117,
+   "steps": 354,
+   "delay_s": 1827.0,
+   "changes": 104
+  },
+  {
+   "episode": 293,
+   "scenario": "emergencias",
+   "reward": -198.04055220746653,
+   "steps": 354,
+   "delay_s": 3412.0,
+   "changes": 104
+  },
+  {
+   "episode": 294,
+   "scenario": "evento",
+   "reward": -576.6977162732358,
+   "steps": 354,
+   "delay_s": 10069.0,
+   "changes": 115
+  },
+  {
+   "episode": 295,
+   "scenario": "complejo",
+   "reward": -570.2352149580311,
+   "steps": 354,
+   "delay_s": 9122.0,
+   "changes": 113
+  },
+  {
+   "episode": 296,
+   "scenario": "avenida",
+   "reward": -316.77659584425135,
+   "steps": 354,
+   "delay_s": 5869.0,
+   "changes": 96
+  },
+  {
+   "episode": 297,
+   "scenario": "cruce_t",
+   "reward": -534.1712728783439,
+   "steps": 354,
+   "delay_s": 7758.0,
+   "changes": 106
+  },
+  {
+   "episode": 298,
+   "scenario": "simple",
+   "reward": -178.17162884780606,
+   "steps": 354,
+   "delay_s": 3057.0,
+   "changes": 107
+  },
+  {
+   "episode": 299,
+   "scenario": "simple_hora_punta",
+   "reward": -371.765351703048,
+   "steps": 354,
+   "delay_s": 6404.0,
+   "changes": 116
+  },
+  {
+   "episode": 300,
+   "scenario": "simple_noche",
+   "reward": -68.22005248098081,
+   "steps": 354,
+   "delay_s": 824.0,
+   "changes": 74
+  },
+  {
+   "episode": 301,
+   "scenario": "hora_punta",
+   "reward": -2590.869447022963,
+   "steps": 354,
+   "delay_s": 38752.0,
+   "changes": 103
+  },
+  {
+   "episode": 302,
+   "scenario": "noche",
+   "reward": -47.8337116561037,
+   "steps": 354,
+   "delay_s": 569.0,
+   "changes": 72
+  },
+  {
+   "episode": 303,
+   "scenario": "simple_emergencias",
+   "reward": -244.31338334775617,
+   "steps": 354,
+   "delay_s": 2561.0,
+   "changes": 106
+  },
+  {
+   "episode": 304,
+   "scenario": "emergencias",
+   "reward": -172.6845991861321,
+   "steps": 354,
+   "delay_s": 3027.0,
+   "changes": 102
+  },
+  {
+   "episode": 305,
+   "scenario": "evento",
+   "reward": -411.5408302299895,
+   "steps": 354,
+   "delay_s": 7055.0,
+   "changes": 116
+  },
+  {
+   "episode": 306,
+   "scenario": "complejo",
+   "reward": -1069.5358768028777,
+   "steps": 354,
+   "delay_s": 16896.0,
+   "changes": 102
+  },
+  {
+   "episode": 307,
+   "scenario": "avenida",
+   "reward": -345.1877416430917,
+   "steps": 354,
+   "delay_s": 6586.0,
+   "changes": 99
+  },
+  {
+   "episode": 308,
+   "scenario": "cruce_t",
+   "reward": -610.870357447758,
+   "steps": 354,
+   "delay_s": 9351.0,
+   "changes": 101
+  },
+  {
+   "episode": 309,
+   "scenario": "simple",
+   "reward": -163.18786212995315,
+   "steps": 354,
+   "delay_s": 2673.0,
+   "changes": 102
+  },
+  {
+   "episode": 310,
+   "scenario": "simple_hora_punta",
+   "reward": -331.91512010939374,
+   "steps": 354,
+   "delay_s": 5700.0,
+   "changes": 117
+  },
+  {
+   "episode": 311,
+   "scenario": "simple_noche",
+   "reward": -63.75814762667482,
+   "steps": 354,
+   "delay_s": 717.0,
+   "changes": 82
+  },
+  {
+   "episode": 312,
+   "scenario": "hora_punta",
+   "reward": -2290.3817537790455,
+   "steps": 354,
+   "delay_s": 34442.0,
+   "changes": 100
+  },
+  {
+   "episode": 313,
+   "scenario": "noche",
+   "reward": -69.13380852610587,
+   "steps": 354,
+   "delay_s": 815.0,
+   "changes": 86
+  },
+  {
+   "episode": 314,
+   "scenario": "simple_emergencias",
+   "reward": -305.98627698699204,
+   "steps": 354,
+   "delay_s": 2891.0,
+   "changes": 111
+  },
+  {
+   "episode": 315,
+   "scenario": "emergencias",
+   "reward": -152.20145556512858,
+   "steps": 354,
+   "delay_s": 2449.0,
+   "changes": 102
+  },
+  {
+   "episode": 316,
+   "scenario": "evento",
+   "reward": -511.8499831197256,
+   "steps": 354,
+   "delay_s": 8451.0,
+   "changes": 115
+  },
+  {
+   "episode": 317,
+   "scenario": "complejo",
+   "reward": -290.30035428385804,
+   "steps": 354,
+   "delay_s": 4603.0,
+   "changes": 112
+  },
+  {
+   "episode": 318,
+   "scenario": "avenida",
+   "reward": -308.39222001820366,
+   "steps": 354,
+   "delay_s": 5828.0,
+   "changes": 100
+  },
+  {
+   "episode": 319,
+   "scenario": "cruce_t",
+   "reward": -223.0499964401989,
+   "steps": 354,
+   "delay_s": 3085.0,
+   "changes": 118
+  },
+  {
+   "episode": 320,
+   "scenario": "simple",
+   "reward": -253.50019280881344,
+   "steps": 354,
+   "delay_s": 4014.0,
+   "changes": 111
+  },
+  {
+   "episode": 321,
+   "scenario": "simple_hora_punta",
+   "reward": -370.9863834266643,
+   "steps": 354,
+   "delay_s": 5931.0,
+   "changes": 117
+  },
+  {
+   "episode": 322,
+   "scenario": "simple_noche",
+   "reward": -63.69902304132315,
+   "steps": 354,
+   "delay_s": 719.0,
+   "changes": 83
+  },
+  {
+   "episode": 323,
+   "scenario": "hora_punta",
+   "reward": -839.1792550970652,
+   "steps": 354,
+   "delay_s": 13502.0,
+   "changes": 88
+  },
+  {
+   "episode": 324,
+   "scenario": "noche",
+   "reward": -55.036973101677134,
+   "steps": 354,
+   "delay_s": 640.0,
+   "changes": 80
+  },
+  {
+   "episode": 325,
+   "scenario": "simple_emergencias",
+   "reward": -226.7400622518604,
+   "steps": 354,
+   "delay_s": 1802.0,
+   "changes": 105
+  },
+  {
+   "episode": 326,
+   "scenario": "emergencias",
+   "reward": -153.16356301532127,
+   "steps": 354,
+   "delay_s": 2434.0,
+   "changes": 106
+  },
+  {
+   "episode": 327,
+   "scenario": "evento",
+   "reward": -1176.3918430372896,
+   "steps": 354,
+   "delay_s": 18919.0,
+   "changes": 91
+  },
+  {
+   "episode": 328,
+   "scenario": "complejo",
+   "reward": -322.9717570050547,
+   "steps": 354,
+   "delay_s": 5236.0,
+   "changes": 112
+  },
+  {
+   "episode": 329,
+   "scenario": "avenida",
+   "reward": -310.5223344410196,
+   "steps": 354,
+   "delay_s": 6028.0,
+   "changes": 98
+  },
+  {
+   "episode": 330,
+   "scenario": "cruce_t",
+   "reward": -273.8603388348948,
+   "steps": 354,
+   "delay_s": 4076.0,
+   "changes": 116
+  }
+ ],
+ "validation": [
+  {
+   "episode": 11,
+   "espera_media_s": 10.370429962787647,
+   "detalle": [
+    4.841387856257745,
+    4.858910891089109,
+    4.530087897227856,
+    4.40973630831643,
+    41.244974874371856,
+    5.181451612903226,
+    11.341772151898734,
+    6.55511811023622
+   ]
+  },
+  {
+   "episode": 22,
+   "espera_media_s": 11.536880532704071,
+   "detalle": [
+    4.543990086741016,
+    4.451732673267327,
+    4.378634212305612,
+    3.9303583502366464,
+    60.82445414847162,
+    4.313172043010753,
+    4.210970464135021,
+    5.641732283464567
+   ]
+  },
+  {
+   "episode": 33,
+   "espera_media_s": 7.94621590188498,
+   "detalle": [
+    4.342007434944238,
+    4.398514851485149,
+    4.378634212305612,
+    3.9303583502366464,
+    31.704297626683772,
+    4.432795698924731,
+    4.70464135021097,
+    5.678477690288714
+   ]
+  },
+  {
+   "episode": 44,
+   "espera_media_s": 7.86305400267301,
+   "detalle": [
+    4.346964064436183,
+    4.396039603960396,
+    4.265720081135902,
+    3.9303583502366464,
+    30.073724007561438,
+    4.559139784946237,
+    5.654008438818566,
+    5.678477690288714
+   ]
+  },
+  {
+   "episode": 55,
+   "espera_media_s": 7.857351152270909,
+   "detalle": [
+    4.185873605947956,
+    4.4504950495049505,
+    4.378634212305612,
+    3.9303583502366464,
+    31.0251949610078,
+    4.756720430107527,
+    5.063291139240507,
+    5.0682414698162725
+   ]
+  },
+  {
+   "episode": 66,
+   "espera_media_s": 7.012990532845607,
+   "detalle": [
+    4.4535315985130115,
+    4.378712871287129,
+    4.2096010818120355,
+    3.9303583502366464,
+    24.87087912087912,
+    4.573924731182796,
+    4.008438818565401,
+    5.678477690288714
+   ]
+  },
+  {
+   "episode": 77,
+   "espera_media_s": 7.046437052357673,
+   "detalle": [
+    4.236679058240396,
+    4.3700495049504955,
+    4.487491548343475,
+    3.9303583502366464,
+    25.528893780957624,
+    4.311827956989247,
+    4.033755274261603,
+    5.47244094488189
+   ]
+  },
+  {
+   "episode": 88,
+   "espera_media_s": 7.387879209993172,
+   "detalle": [
+    4.491945477075588,
+    4.3638613861386135,
+    4.460446247464503,
+    3.9303583502366464,
+    27.434665226781856,
+    4.455645161290323,
+    4.493670886075949,
+    5.47244094488189
+   ]
+  },
+  {
+   "episode": 99,
+   "espera_media_s": 7.5464298837454855,
+   "detalle": [
+    4.5390334572490705,
+    4.216584158415841,
+    4.388100067613252,
+    3.9303583502366464,
+    27.833785985877242,
+    4.084677419354839,
+    5.70042194092827,
+    5.678477690288714
+   ]
+  },
+  {
+   "episode": 110,
+   "espera_media_s": 7.954092843959829,
+   "detalle": [
+    4.298636926889715,
+    4.5495049504950495,
+    4.504394861392833,
+    4.261663286004056,
+    31.65281173594132,
+    4.223118279569892,
+    4.4641350210970465,
+    5.678477690288714
+   ]
+  },
+  {
+   "episode": 121,
+   "espera_media_s": 7.076432916205908,
+   "detalle": [
+    4.288723667905824,
+    4.464108910891089,
+    4.2379986477349565,
+    3.9303583502366464,
+    25.453081621321488,
+    4.689516129032258,
+    3.869198312236287,
+    5.678477690288714
+   ]
+  },
+  {
+   "episode": 132,
+   "espera_media_s": 7.31185571094507,
+   "detalle": [
+    4.661710037174721,
+    4.563118811881188,
+    4.45841784989858,
+    4.283975659229209,
+    25.047866205305652,
+    4.645161290322581,
+    5.156118143459915,
+    5.678477690288714
+   ]
+  },
+  {
+   "episode": 143,
+   "espera_media_s": 6.843383304890606,
+   "detalle": [
+    4.268897149938042,
+    4.344059405940594,
+    4.504394861392833,
+    4.067613252197431,
+    23.62037037037037,
+    4.26747311827957,
+    3.9957805907172994,
+    5.678477690288714
+   ]
+  },
+  {
+   "episode": 154,
+   "espera_media_s": 6.869009442978162,
+   "detalle": [
+    4.397769516728625,
+    4.621287128712871,
+    4.504394861392833,
+    4.067613252197431,
+    23.59072463768116,
+    4.141129032258065,
+    4.282700421940929,
+    5.346456692913386
+   ]
+  },
+  {
+   "episode": 165,
+   "espera_media_s": 6.787896101879456,
+   "detalle": [
+    4.286245353159852,
+    4.236386138613861,
+    4.504394861392833,
+    3.878972278566599,
+    23.905671296296298,
+    4.208333333333333,
+    3.9367088607594938,
+    5.346456692913386
+   ]
+  },
+  {
+   "episode": 176,
+   "espera_media_s": 6.751162142162359,
+   "detalle": [
+    4.286245353159852,
+    4.236386138613861,
+    4.504394861392833,
+    3.878972278566599,
+    23.70040721349622,
+    4.208333333333333,
+    3.848101265822785,
+    5.346456692913386
+   ]
+  },
+  {
+   "episode": 187,
+   "espera_media_s": 6.788690278310269,
+   "detalle": [
+    4.277571251548947,
+    4.319306930693069,
+    4.189993238674781,
+    3.878972278566599,
+    23.78688524590164,
+    4.147849462365591,
+    4.337552742616034,
+    5.3713910761154855
+   ]
+  },
+  {
+   "episode": 198,
+   "espera_media_s": 6.9266494390450735,
+   "detalle": [
+    4.407682775712516,
+    4.464108910891089,
+    4.504394861392833,
+    4.301555104800541,
+    23.485943775100402,
+    4.060483870967742,
+    4.510548523206751,
+    5.678477690288714
+   ]
+  },
+  {
+   "episode": 209,
+   "espera_media_s": 6.729708411015149,
+   "detalle": [
+    4.268897149938042,
+    4.147277227722772,
+    4.504394861392833,
+    4.067613252197431,
+    23.2722029988466,
+    4.239247311827957,
+    4.050632911392405,
+    5.28740157480315
+   ]
+  },
+  {
+   "episode": 220,
+   "espera_media_s": 6.701074921168518,
+   "detalle": [
+    4.298636926889715,
+    4.371287128712871,
+    4.206896551724138,
+    3.878972278566599,
+    23.33656036446469,
+    4.545698924731183,
+    3.5991561181434597,
+    5.3713910761154855
+   ]
+  },
+  {
+   "episode": 231,
+   "espera_media_s": 6.967235004210638,
+   "detalle": [
+    4.318463444857497,
+    4.476485148514851,
+    4.504394861392833,
+    4.227180527383367,
+    23.08372093023256,
+    4.676075268817204,
+    5.080168776371308,
+    5.3713910761154855
+   ]
+  },
+  {
+   "episode": 242,
+   "espera_media_s": 6.827669142656184,
+   "detalle": [
+    4.477075588599752,
+    4.266089108910891,
+    4.504394861392833,
+    3.9810682893847193,
+    23.815076560659598,
+    4.071236559139785,
+    4.135021097046414,
+    5.3713910761154855
+   ]
+  },
+  {
+   "episode": 253,
+   "espera_media_s": 6.910591458987257,
+   "detalle": [
+    4.442379182156134,
+    4.464108910891089,
+    4.504394861392833,
+    4.294117647058823,
+    22.642939150401837,
+    4.666666666666667,
+    4.89873417721519,
+    5.3713910761154855
+   ]
+  },
+  {
+   "episode": 264,
+   "espera_media_s": 6.801714098324881,
+   "detalle": [
+    4.365551425030979,
+    4.5,
+    4.504394861392833,
+    4.283299526707235,
+    23.35011441647597,
+    4.190860215053763,
+    3.848101265822785,
+    5.3713910761154855
+   ]
+  },
+  {
+   "episode": 275,
+   "espera_media_s": 6.655247445492761,
+   "detalle": [
+    4.351920693928129,
+    4.147277227722772,
+    4.504394861392833,
+    3.9810682893847193,
+    22.886046511627907,
+    4.063172043010753,
+    3.9367088607594938,
+    5.3713910761154855
+   ]
+  },
+  {
+   "episode": 286,
+   "espera_media_s": 6.627930519670944,
+   "detalle": [
+    4.351920693928129,
+    4.288366336633663,
+    4.504394861392833,
+    4.167004732927654,
+    22.5608646188851,
+    4.053763440860215,
+    3.7257383966244726,
+    5.3713910761154855
+   ]
+  },
+  {
+   "episode": 297,
+   "espera_media_s": 6.836540278172209,
+   "detalle": [
+    4.477075588599752,
+    4.319306930693069,
+    4.504394861392833,
+    4.167004732927654,
+    23.70233918128655,
+    4.053763440860215,
+    4.09704641350211,
+    5.3713910761154855
+   ]
+  },
+  {
+   "episode": 308,
+   "espera_media_s": 6.755371499197654,
+   "detalle": [
+    4.240396530359356,
+    4.52970297029703,
+    4.504394861392833,
+    4.167004732927654,
+    22.94425087108014,
+    4.053763440860215,
+    4.232067510548523,
+    5.3713910761154855
+   ]
+  },
+  {
+   "episode": 319,
+   "espera_media_s": 6.629140881482095,
+   "detalle": [
+    4.242874845105328,
+    4.323019801980198,
+    4.206896551724138,
+    3.9810682893847193,
+    22.948896631823462,
+    4.186827956989247,
+    3.7721518987341773,
+    5.3713910761154855
+   ]
+  },
+  {
+   "episode": 330,
+   "espera_media_s": 6.680177414166161,
+   "detalle": [
+    4.346964064436183,
+    4.215346534653466,
+    4.504394861392833,
+    3.9810682893847193,
+    22.94050343249428,
+    4.208333333333333,
+    3.8734177215189876,
+    5.3713910761154855
+   ]
+  }
+ ]
+}

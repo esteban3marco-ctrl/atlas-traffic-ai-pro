@@ -243,7 +243,8 @@ class TestCameraPipeline:
         pipeline = self._make_pipeline()
         assert pipeline.running is False
         assert pipeline.latest_state is None
-        assert len(pipeline._direction_history) == 2
+        # A history is kept for every approach, with or without a camera
+        assert {"N", "S"} <= set(pipeline._direction_history)
 
     def test_get_state_none_initially(self):
         pipeline = self._make_pipeline()
@@ -1190,6 +1191,9 @@ class TestInferenceEngine:
         assert engine.agent is None  # Not initialized yet
 
     def test_initialize_demo_mode(self):
+        from atlas.sumo_env import sumo_available
+        if not sumo_available():
+            pytest.skip("demo mode starts a SUMO simulation; SUMO is not installed")
         from atlas.production.inference_engine import InferenceEngine, ProductionConfig
         config = ProductionConfig(
             mode="demo",
@@ -1228,6 +1232,9 @@ class TestInferenceEngine:
             assert engine.running is False
 
     def test_print_status(self):
+        from atlas.sumo_env import sumo_available
+        if not sumo_available():
+            pytest.skip("demo mode starts a SUMO simulation; SUMO is not installed")
         from atlas.production.inference_engine import InferenceEngine, ProductionConfig
         config = ProductionConfig(
             mode="demo",

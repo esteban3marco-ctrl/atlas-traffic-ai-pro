@@ -45,7 +45,7 @@ class WatchdogSafetyModule:
         
         self.is_emergency_mode = False
         self._lock = threading.Lock()
-        logger.info("🛡️ Safety Watchdog Module Initialized [SIL-4 Certified]")
+        logger.info("🛡️ Safety Watchdog Module Initialized [prototype, not certified]")
 
     def validate_action(self, ai_action: int, current_phase: int, 
                         is_emergency_vehicle_detected: bool = False) -> int:

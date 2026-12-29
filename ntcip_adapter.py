@@ -445,60 +445,38 @@ class NTCIPAdapter:
 
     def read_state(self) -> np.ndarray:
         """
-        Lee el estado actual del controlador y lo convierte a vector 26D.
+        Lee los detectores del controlador y monta las 26 medidas que espera
+        el modelo actual (el formato esta descrito en atlas/observation.py).
 
-        Vector de estado (26D):
-          Por cada direccion (N=0, S=1, E=2, W=3) -> 6 features = 24
-            0: cola_estimada / 30
-            1: velocidad_media / 15
-            2: tiempo_espera_estimado / 300
-            3: num_vehiculos / 30
-            4: ocupacion / 100
-            5: hay_emergencia (0 o 1)
-          + fase_actual_normalizada (0-1)
-          + paso_normalizado (0-1)
+        Lo que un controlador real no da tal cual se estima:
+          - cola: a partir de la ocupacion del detector de linea de parada
+          - espera: segundos acumulados en rojo, por los vehiculos en cola
+          - ocupacion: la del detector, de 0 a 1
+        Las velocidades del detector se toman en km/h.
         """
-        state = np.zeros(26, dtype=np.float32)
+        from atlas.observation import build_observation
+
         self._step += 1
         self._total_steps += 1
 
-        for direction in range(4):  # N, S, E, W
-            offset = direction * 6
-
-            # Leer detectores para esta direccion
+        names = ("N", "S", "E", "W")
+        queues, speeds, waits, occupancy, emergency = {}, {}, {}, {}, {}
+        for direction, name in enumerate(names):
             det_data = self._read_detectors(direction)
+            queues[name] = float(det_data["queue_estimate"])
+            speeds[name] = float(det_data["speed"]) / 3.6
+            wait_each = self._estimate_wait_time(direction, det_data)
+            waits[name] = wait_each * max(queues[name], 1.0) if wait_each > 0 else 0.0
+            occupancy[name] = float(det_data["occupancy"]) / 100.0
+            emergency[name] = 1.0 if self._detect_emergency(direction) else 0.0
 
-            # Feature 0: Cola estimada (vehiculos parados / 30)
-            queue = det_data["queue_estimate"]
-            state[offset + 0] = min(queue / 30.0, 1.0)
-
-            # Feature 1: Velocidad media / 15
-            speed = det_data["speed"]
-            state[offset + 1] = min(speed / 15.0, 1.0)
-
-            # Feature 2: Tiempo espera estimado / 300
-            wait = self._estimate_wait_time(direction, det_data)
-            state[offset + 2] = min(wait / 300.0, 1.0)
-
-            # Feature 3: Num vehiculos / 30
-            volume = det_data["volume"]
-            state[offset + 3] = min(volume / 30.0, 1.0)
-
-            # Feature 4: Ocupacion / 100
-            occupancy = det_data["occupancy"]
-            state[offset + 4] = min(occupancy / 100.0, 1.0)
-
-            # Feature 5: Emergencia (0 o 1)
-            state[offset + 5] = 1.0 if self._detect_emergency(direction) else 0.0
-
-        # Feature 24: Fase actual normalizada
-        state[24] = self._current_phase / 3.0
-
-        # Feature 25: Paso normalizado
-        max_steps = 2000
-        state[25] = min(self._step / max_steps, 1.0)
-
-        return state
+        # Fase 1 = norte-sur, fase 2 = este-oeste; antes de la primera orden, norte-sur
+        green_index = 1 if self._current_phase == 2 else 0
+        seconds = time.time() - self._phase_start_time if self._phase_start_time else 0.0
+        return build_observation(
+            queues, speeds, waits, occupancy, emergency,
+            green_index=green_index, seconds_in_green=seconds,
+            min_green=self.config.min_green_s, max_green=self.config.max_green_s)
 
     def _read_detectors(self, direction: int) -> Dict:
         """Lee datos de detectores para una direccion."""

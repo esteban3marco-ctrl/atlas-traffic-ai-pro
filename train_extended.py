@@ -3,6 +3,11 @@ ATLAS Pro - Extended Training (Resume + All Scenarios)
 =======================================================
 Resumes from best checkpoint and trains 1000 more episodes.
 Includes retry logic for SUMO connection stability.
+
+LEGACY: this is the script behind the February 2026 run, kept for reference.
+In that run 747 of 1200 episodes failed without a word, because failures were
+swallowed here. They are logged now. For new work use train.py (training) and
+benchmark.py (comparison measured in real waiting time).
 """
 
 import os, sys, time, json, logging, traceback
@@ -106,9 +111,12 @@ def run_episode(agent, scenario, ep, training=True, max_retries=3):
             return ep_reward, steps, metrics
 
         except Exception as e:
+            log.warning(f"Episode {ep} ({scenario}) attempt {attempt + 1} failed: "
+                        f"{type(e).__name__}: {e}")
             if attempt < max_retries - 1:
                 time.sleep(1.0)  # Wait before retry
             else:
+                log.error(f"Episode {ep} ({scenario}) gave up:\n{traceback.format_exc()}")
                 return None, 0, {}
         finally:
             if env is not None:
@@ -153,8 +161,8 @@ def benchmark_final(agent):
                     r += reward
                     done = term or trunc
                 bl_rs.append(r)
-            except:
-                pass
+            except Exception as e:
+                log.error(f"Baseline {bname} episode failed: {type(e).__name__}: {e}")
             finally:
                 if env:
                     try: env.close()

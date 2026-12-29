@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nodes>
+    <node id="S0" x="0" y="-200"/>
+    <node id="S1" x="250" y="-200"/>
+    <node id="S2" x="500" y="-200"/>
+    <node id="S3" x="750" y="-200"/>
+    <node id="W0" x="-200" y="0"/>
+    <node id="J00" x="0" y="0" type="traffic_light"/>
+    <node id="J01" x="250" y="0" type="traffic_light"/>
+    <node id="J02" x="500" y="0" type="traffic_light"/>
+    <node id="J03" x="750" y="0" type="traffic_light"/>
+    <node id="E0" x="950" y="0"/>
+    <node id="N0" x="0" y="200"/>
+    <node id="N1" x="250" y="200"/>
+    <node id="N2" x="500" y="200"/>
+    <node id="N3" x="750" y="200"/>
+</nodes>

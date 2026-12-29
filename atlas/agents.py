@@ -70,6 +70,7 @@ class DuelingDDQNAgent:
             use_noisy=self.config.use_noisy_nets,
             sigma_init=self.config.noisy_sigma,
             num_atoms=self.config.num_atoms,
+            v_min=self.config.v_min,
             v_max=self.config.v_max,
             use_transformer=self.config.use_transformer,
             use_layer_norm=self.config.use_layer_norm,
@@ -197,7 +198,10 @@ class DuelingDDQNAgent:
             if return_xai:
                 dist, attn = self.online_net(state_t, return_attn=True)
                 # q_values: [B, Action]
-                q_values = (dist * self.online_net.support).sum(dim=2)
+                if self.config.num_atoms == 1:
+                    q_values = dist.squeeze(-1)
+                else:
+                    q_values = (dist * self.online_net.support).sum(dim=2)
                 attn_map = attn[0].cpu().numpy() if attn is not None else None
             else:
                 q_values = self.online_net.get_q_values(state_t)
@@ -253,8 +257,46 @@ class DuelingDDQNAgent:
             
         if self.mixer:
             return self._train_step_qmix(batch)
-        else:
-            return self._train_step_c51(batch)
+        if self.config.num_atoms == 1:
+            return self._train_step_dqn(batch)
+        return self._train_step_c51(batch)
+
+    def _train_step_dqn(self, batch) -> float:
+        """Double DQN step with Huber loss (used when num_atoms == 1)."""
+        states, actions, rewards, next_states, dones, indices, weights = batch
+
+        self.online_net.reset_noise()
+        self.target_net.reset_noise()
+
+        q = self.online_net.get_q_values(states).gather(1, actions.long().view(-1, 1)).squeeze(1)
+        with torch.no_grad():
+            next_actions = self.online_net.get_q_values(next_states).argmax(dim=-1, keepdim=True)
+            next_q = self.target_net.get_q_values(next_states).gather(1, next_actions).squeeze(1)
+            target = rewards + self.n_step_gamma * (1.0 - dones) * next_q
+
+        td = target - q
+        elementwise = F.smooth_l1_loss(q, target, reduction="none")
+        loss = (weights * elementwise).mean()
+
+        self.optimizer.zero_grad()
+        loss.backward()
+        nn.utils.clip_grad_norm_(self.online_net.parameters(), self.config.max_grad_norm)
+        self.optimizer.step()
+        self.lr_scheduler.step()
+
+        self.buffer.update_priorities(indices, td.detach().abs().cpu().numpy())
+
+        self.train_steps += 1
+        if self.train_steps % self.config.target_update_freq == 0:
+            self._soft_update_target()
+
+        self.metrics = {
+            "loss": loss.item(),
+            "td_error": td.detach().abs().mean().item(),
+            "q_mean": q.detach().mean().item(),
+            "lr": self.optimizer.param_groups[0]['lr'],
+        }
+        return loss.item()
 
     def _train_step_qmix(self, batch) -> float:
         """QMIX specific training step."""
@@ -317,7 +359,8 @@ class DuelingDDQNAgent:
         
         # 1. Compute current probability distribution
         current_dist = self.online_net(states)
-        current_dist_a = current_dist[range(self.config.batch_size), actions]
+        rows = torch.arange(states.size(0), device=states.device)
+        current_dist_a = current_dist[rows, actions]
         
         # 2. Compute target distribution
         with torch.no_grad():
@@ -325,7 +368,7 @@ class DuelingDDQNAgent:
             next_actions = next_q_online.argmax(dim=-1)
             
             next_dist_target = self.target_net(next_states)
-            next_dist_a = next_dist_target[range(self.config.batch_size), next_actions]
+            next_dist_a = next_dist_target[rows, next_actions]
             
             target_dist = self._project_distribution(rewards, dones, next_dist_a)
         
@@ -383,12 +426,11 @@ class DuelingDDQNAgent:
         u[(l < (num_atoms - 1)) * (l == u)] += 1
         
         proj_dist = torch.zeros(batch_size, num_atoms, device=self.device)
-        
-        # Distributed probability to neighbors l and u
-        for b_idx in range(batch_size):
-            proj_dist[b_idx].index_add_(0, l[b_idx], next_dist[b_idx] * (u[b_idx].float() - b[b_idx]))
-            proj_dist[b_idx].index_add_(0, u[b_idx], next_dist[b_idx] * (b[b_idx] - l[b_idx].float()))
-            
+
+        # Share each atom's probability between its two neighbours
+        proj_dist.scatter_add_(1, l, next_dist * (u.float() - b))
+        proj_dist.scatter_add_(1, u, next_dist * (b - l.float()))
+
         return proj_dist
     
     def export_for_production(self, path: str):
@@ -456,26 +498,110 @@ class DuelingDDQNAgent:
             "config": {
                 "state_dim": self.state_dim,
                 "action_dim": self.action_dim,
-                "hidden_dims": self.config.hidden_dims,
+                "hidden_dims": list(self.config.hidden_dims),
                 "use_noisy_nets": self.config.use_noisy_nets,
+                "num_atoms": self.config.num_atoms,
+                "v_min": self.config.v_min,
+                "v_max": self.config.v_max,
+                "use_transformer": self.config.use_transformer,
+                "use_layer_norm": self.config.use_layer_norm,
             },
         }
         torch.save(checkpoint, path)
         logger.info(f"💾 Agent saved to {path}")
     
-    def load(self, path: str):
+    @staticmethod
+    def architecture_from_checkpoint(checkpoint: Dict) -> Dict:
+        """
+        Work out which network a checkpoint holds, from its weights.
+
+        Older checkpoints did not record their architecture, so loading them
+        into a differently shaped network failed. The shapes of the saved
+        tensors say everything that is needed.
+        """
+        sd = checkpoint["online_net"]
+        noisy = any(k.endswith("weight_mu") for k in sd)
+        w = "weight_mu" if noisy else "weight"
+        transformer = any(k.startswith("embedding.") for k in sd)
+
+        shared = sorted(
+            {int(k.split(".")[1]) for k in sd if k.startswith("shared.") and k.endswith(w)})
+        hidden = [sd[f"shared.{i}.{w}"].shape[0] for i in shared]
+        first_in = sd[f"shared.{shared[0]}.{w}"].shape[1]
+        state_dim = first_in // 16 if transformer else first_in
+
+        value = sorted(
+            {int(k.split(".")[1]) for k in sd if k.startswith("value_stream.") and k.endswith(w)})
+        stream_hidden = sd[f"value_stream.{value[0]}.{w}"].shape[0]
+        num_atoms = sd[f"value_stream.{value[-1]}.{w}"].shape[0]
+        adv = sorted(
+            {int(k.split(".")[1]) for k in sd if k.startswith("advantage_stream.") and k.endswith(w)})
+        action_dim = sd[f"advantage_stream.{adv[-1]}.{w}"].shape[0] // num_atoms
+        layer_norm = any(k.startswith("shared.") and k.endswith(".weight") and sd[k].dim() == 1
+                         for k in sd)
+
+        arch = {
+            "state_dim": int(state_dim),
+            "action_dim": int(action_dim),
+            "hidden_dims": [int(h) for h in hidden] + [int(stream_hidden)],
+            "use_noisy_nets": noisy,
+            "num_atoms": int(num_atoms),
+            "use_transformer": transformer,
+            "use_layer_norm": layer_norm,
+        }
+        saved = checkpoint.get("config", {})
+        for key in ("v_min", "v_max"):
+            if key in saved:
+                arch[key] = saved[key]
+            elif "support" in sd and sd["support"].numel() > 1:
+                arch[key] = float(sd["support"][0 if key == "v_min" else -1])
+        return arch
+
+    @classmethod
+    def from_checkpoint(cls, path: str, device: str = "auto") -> "DuelingDDQNAgent":
+        """Build an agent shaped like the checkpoint and load it."""
+        checkpoint = torch.load(path, map_location="cpu", weights_only=False)
+        arch = cls.architecture_from_checkpoint(checkpoint)
+        config = AgentConfig(
+            state_dim=arch["state_dim"],
+            action_dim=arch["action_dim"],
+            hidden_dims=arch["hidden_dims"],
+            use_noisy_nets=arch["use_noisy_nets"],
+            num_atoms=arch["num_atoms"],
+            v_min=arch.get("v_min", AgentConfig.v_min),
+            v_max=arch.get("v_max", AgentConfig.v_max),
+            use_transformer=arch["use_transformer"],
+            use_layer_norm=arch["use_layer_norm"],
+            use_world_model=False,
+        )
+        agent = cls(state_dim=arch["state_dim"], action_dim=arch["action_dim"],
+                    config=config, device=device)
+        agent.load(path, load_optimizer=False)
+        return agent
+
+    def load(self, path: str, load_optimizer: bool = True):
         """Load agent from checkpoint."""
         checkpoint = torch.load(path, map_location=self.device, weights_only=False)
-        # Usamos strict=False para permitir la carga de modelos que no tienen 
-        # buffers opcionales como 'support' (casos no distribucionales)
-        self.online_net.load_state_dict(checkpoint["online_net"], strict=False)
-        self.target_net.load_state_dict(checkpoint["target_net"], strict=False)
-        self.optimizer.load_state_dict(checkpoint["optimizer"])
-        if "lr_scheduler" in checkpoint:
-            self.lr_scheduler.load_state_dict(checkpoint["lr_scheduler"])
+
+        # Only the 'support' buffer may be absent (non-distributional models).
+        # Anything else missing means the checkpoint is for another network.
+        result = self.online_net.load_state_dict(checkpoint["online_net"], strict=False)
+        problems = [k for k in result.missing_keys if k != "support"] + list(result.unexpected_keys)
+        if problems:
+            arch = self.architecture_from_checkpoint(checkpoint)
+            raise RuntimeError(
+                f"Checkpoint {path} does not fit this network ({len(problems)} keys differ). "
+                f"It holds: {arch}. Use DuelingDDQNAgent.from_checkpoint(path) to load it.")
+        self.target_net.load_state_dict(
+            checkpoint.get("target_net", checkpoint["online_net"]), strict=False)
+
+        if load_optimizer and "optimizer" in checkpoint:
+            self.optimizer.load_state_dict(checkpoint["optimizer"])
+            if "lr_scheduler" in checkpoint:
+                self.lr_scheduler.load_state_dict(checkpoint["lr_scheduler"])
         self.train_steps = checkpoint.get("train_steps", 0)
         self.total_steps = checkpoint.get("total_steps", 0)
-        logger.info(f"📂 Agent loaded from {path} (step {self.train_steps})")
+        logger.info(f"Agent loaded from {path} (step {self.train_steps})")
     
     def export_onnx(self, path: str):
         """Export model to ONNX format for production deployment."""

@@ -3,12 +3,11 @@
 ## General Questions
 
 ### Q: What is ATLAS Pro?
-**A:** ATLAS Pro is an AI-powered traffic control system that uses Deep Reinforcement Learning (Dueling DDQN + QMIX) to automatically optimize traffic signal timing in real-time. Unlike legacy systems that use fixed plans or simple heuristics from the 1970s, ATLAS Pro adapts continuously to traffic conditions, reducing wait times and emissions.
+**A:** ATLAS Pro is an AI-powered traffic control system that uses Deep Reinforcement Learning (Dueling DDQN + QMIX) to automatically optimize traffic signal timing in real-time. Unlike legacy systems that use fixed plans or simple heuristics from the 1970s, ATLAS Pro adapts continuously to traffic conditions. It is a research prototype tested in SUMO simulation; it has not run at a real junction.
 
 ### Q: How is ATLAS Pro different from SCOOT or SCATS?
 **A:**
 - **Technology:** ATLAS Pro uses modern Deep RL (2026), while SCOOT/SCATS use heuristics from 1979
-- **Cost:** ATLAS Pro is 60-70% cheaper (€49-89/month vs $40K-60K upfront)
 - **Speed:** ATLAS Pro makes decisions in <50ms vs legacy systems in 5-10 seconds
 - **Privacy:** ATLAS Pro is edge-first (data stays local), competitors require cloud
 - **Explainability:** ATLAS Pro offers MUSE metacognition (auditable), legacy systems are black-box

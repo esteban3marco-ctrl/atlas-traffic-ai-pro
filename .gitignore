@@ -451,3 +451,24 @@ inventory/staging
 # Last Updated: Feb 2026
 # Review regularly for new secrets/sensitive data
 
+
+##################################
+# NEVER PUBLISH
+##################################
+# Local tool configuration can hold API keys
+.mcp.json
+# Commercial and outreach material lives outside the repository
+_outreach_log*.txt
+*Plan_Comercial*
+*Pitch_Deck*
+*Plan_Ejecutivo*
+
+# Generated image datasets (rebuild with descargar_dataset_real.py), local
+# virtual environments, runtime logs and debug dumps
+/dataset/
+/dataset_real/
+/data_real/cityflow_env/venv310/
+/production_logs/
+/checkpoints_v2/red/
+out_*.txt
+debug_dump.txt

@@ -1,9 +1,9 @@
 
 # ATLAS Pro — Centralized Urban Intelligence
-**Project Final Status: 100% SECURE // 100% OPERATIONAL**
+**Status: research prototype, tested in SUMO simulation only. Not certified, not deployed.**
 
 ## 🎯 Executive Summary
-ATLAS Pro is an ultra-premium AI-driven traffic management system designed for major urban corridors (starting with Madrid's Gran Vía). It leverages Deep Reinforcement Learning (Dueling DDQN) with Transformer-based attention to optimize traffic flow while ensuring SIL-4 level safety through an independent Watchdog module.
+ATLAS Pro is an ultra-premium AI-driven traffic management system designed for major urban corridors (starting with Madrid's Gran Vía). It leverages Deep Reinforcement Learning (Dueling DDQN) with Transformer-based attention to optimize traffic flow with an independent Watchdog module that checks minimum green, conflicts and heartbeat (not certified to any SIL level).
 
 ---
 
@@ -11,7 +11,7 @@ ATLAS Pro is an ultra-premium AI-driven traffic management system designed for m
 - **Neural Engine**: PyTorch-based RL Agent (Dueling DDQN + Transformer).
 - **Vision Pipeline**: Simulated Multi-CAM feeds with AI bounding box detection.
 - **XAI System**: Conversational Neural Rationale Engine (Strategic Justification).
-- **Safety**: SIL-4 Watchdog Module (Independent conflict & heartbeat monitoring).
+- **Safety**: Watchdog module (independent conflict & heartbeat monitoring, not certified).
 - **Frontend**: Ultra-Premium HUD Interface (HTML5/CSS3 Grid, Leaflet.js, WebSockets).
 - **Backend**: FastAPI for high-frequency telemetry syncing.
 
