@@ -35,7 +35,7 @@ All notable changes to ATLAS Pro are documented here.
 
 #### Known gaps
 
-- The coordinated model beats the junction-by-junction methods on the networks it was trained on, loses to a green wave on a straight arterial, and shows no advantage on a network it never saw.
+- The coordinated model beats the junction-by-junction methods on the networks it was trained on, draws with a green wave on a straight arterial at normal demand and loses to it at peak, and is worse than the simpler methods on a network it never saw.
 - The production path (camera, controller adapters, inference engine) has never run against real hardware. It now feeds the model the right observation, but camera wait times and detector queues are estimates.
 - The QMIX code (`multi_interseccion.py`) is not benchmarked.
 - The scenario `emergencias` contains no emergency vehicles; `simple_emergencias` does.

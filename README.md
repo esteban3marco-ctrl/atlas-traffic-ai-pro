@@ -58,7 +58,7 @@ The same measure (mean waiting time per vehicle, seconds, 5 unseen seeds, one si
 
 | Method | doble | arteria4 | arteria4_punta | malla3x3 | malla3x3_punta |
 |---|---|---|---|---|---|
-| ATLAS, coordinated (sees its neighbours) | 4.9 ± 0.3 | 9.7 ± 0.2 | 12.0 ± 0.1 | **11.9 ± 0.4** | **12.3 ± 0.3** |
+| ATLAS, coordinated (sees its neighbours) | 4.7 ± 0.1 | 8.1 ± 0.3 | 9.7 ± 0.2 | **11.9 ± 0.9** | **11.8 ± 0.7** |
 | ATLAS, single-junction model at every signal | 7.7 ± 0.4 | 11.6 ± 0.2 | 19.9 ± 0.4 | 16.9 ± 0.5 | 17.7 ± 0.1 |
 | Max pressure | 7.1 ± 0.4 | 11.8 ± 0.2 | 24.5 ± 0.5 | 17.2 ± 0.7 | 20.1 ± 0.7 |
 | Webster (fixed plan from counted flows) | 10.3 ± 0.1 | 16.3 ± 0.1 | 18.3 ± 0.2 | 21.4 ± 0.1 | 20.0 ± 0.1 |
@@ -69,15 +69,15 @@ The same measure (mean waiting time per vehicle, seconds, 5 unseen seeds, one si
 How to read it:
 
 - **Copying the single-junction model to every signal is not coordination.** It does about as well as actuated control or max pressure, and all three lose clearly to a plain green wave on the arterial. A signal that only looks at its own junction keeps breaking up the platoons its neighbour sends.
-- **The coordinated model** is one network shared by all signals. Each signal sees its own junction plus 20 numbers about its neighbours (is the junction upstream feeding me now, how long is its queue, how much room is left on the street my traffic leaves by), and is charged for part of its neighbours' delay. On the grid it cuts the wait by about a quarter to a third against the best classic method (11.9 s against 16.0 s, and 12.3 s against 17.7 s at peak).
-- **On the arterial the green wave still wins** (8.1 s against 9.7 s, and 8.4 s against 12.0 s at peak). A fixed plan with the right offsets is very hard to beat on one straight street with steady traffic, and this model does not beat it. It does beat every method that adapts junction by junction.
-- On the arterial and on the grid the coordinated model also holds emergency vehicles at a red for fewer steps than any other method.
+- **The coordinated model** is one network shared by all signals. Each signal sees its own junction plus 20 numbers about its neighbours (is the junction upstream feeding me now, how long is its queue, how much room is left on the street my traffic leaves by), and is charged for part of its neighbours' delay. On the grid it cuts the wait by about a quarter to a third against the best classic method (11.9 s against 16.0 s, and 11.8 s against 17.7 s at peak).
+- **On the arterial it only draws with the green wave, and loses at peak.** At normal demand the two are level (8.1 s each); at peak the green wave is still ahead (8.4 s against 9.7 s). A fixed plan with the right offsets is very hard to beat on one straight street with steady traffic. The coordinated model does beat every method that adapts junction by junction.
+- In every network, the unseen one below included, the coordinated model holds emergency vehicles at a red for fewer steps than any other method.
 
 **A network it has never seen.** The coordinated model was trained on the network shapes above (with other seeds and other traffic volumes). To see what it had really learned, it was also run on a 2x4 grid with 300 m between signals that took no part in training (3 seeds):
 
 | Method | malla2x4 |
 |---|---|
-| ATLAS, coordinated (sees its neighbours) | 13.8 ± 0.3 |
+| ATLAS, coordinated (sees its neighbours) | 14.2 ± 0.2 |
 | ATLAS, single-junction model at every signal | **12.5 ± 0.3** |
 | Max pressure | 13.9 ± 0.3 |
 | Webster (fixed plan from counted flows) | 15.0 ± 0.1 |
@@ -85,7 +85,7 @@ How to read it:
 | Green wave (coordinated fixed time) | 13.1 ± 0.1 |
 | Network's own fixed program | 36.2 ± 0.1 |
 
-There it has no advantage: it is level with max pressure and the green wave, and the plain single-junction model does slightly better. So what the coordinated model learned depends on the distances and shapes it was trained on. Before using it on a real street network it would have to be trained on that network, or on many more shapes than three.
+There it is the worst of the adaptive methods, behind max pressure, the green wave and the plain single-junction model. More training on the three known shapes made it better on them and slightly worse here. So what it learned is tied to the distances and shapes it was trained on. Before using it on a real street network it would have to be trained on that network, or on many more shapes than three.
 
 Limits: simulation only; up to nine signals; steady demand within each hour. The older QMIX code in `multi_interseccion.py` is not part of this benchmark and remains unmeasured.
 
@@ -397,7 +397,7 @@ ATLAS is under active development. Current version: **v4.0**
 | Feature | Status |
 |---------|--------|
 | D3QN Agent | Tested in simulation, single junction |
-| Coordinated model (several junctions) | Tested in simulation on the networks it was trained on; no advantage on an unseen one |
+| Coordinated model (several junctions) | Tested in simulation on the networks it was trained on; worse than simpler methods on an unseen one |
 | PPO Agent | Prototype |
 | QMIX Multi-Agent | Prototype |
 | SUMO Integration | Working in simulation |
